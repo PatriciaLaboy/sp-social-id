@@ -137,11 +137,82 @@
     .btn-ghost { background: transparent; box-shadow: none; }
     .btn[disabled] { opacity: .45; cursor: not-allowed; }
 
+
+    .people-row {
+      display: flex; gap: 8px; align-items: flex-start;
+    }
     .people-bar {
+      flex: 1 1 auto; min-width: 0;
       display: flex; gap: 8px; align-items: center;
       overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding: 4px 0 12px; margin: 0 -4px;
+      padding: 4px 0 12px; margin: 0;
     }
+    .chip-archived {
+      flex: 0 0 auto;
+      margin: 4px 0 12px;
+      color: var(--muted);
+      background: var(--paper-2);
+      max-width: 220px;
+    }
+    .chip-archived[hidden] { display: none; }
+    .chip-archived.is-active { border-color: var(--navy); background: #eef1f7; color: var(--ink); box-shadow: 0 0 0 2px rgba(36,54,101,.18); }
+
+    .archive-head { margin: 0 0 14px; }
+    .archive-head h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+    }
+    .archive-list { display: flex; flex-direction: column; gap: 10px; }
+    .archive-item {
+      display: block; width: 100%; text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      touch-action: manipulation;
+    }
+    .archive-item:hover { background: #fff; }
+    .archive-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .archive-item-name { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+    .archive-item-date { color: var(--muted); font-size: .88rem; margin-top: 3px; }
+    .archive-item-side { text-align: right; flex: 0 0 auto; }
+    .archive-item-score { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.2rem; }
+    .klass-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .klass-pill.is-soc { background: var(--social-bg); color: var(--social); }
+    .klass-pill.is-sup { background: var(--sup-bg); color: var(--sup); }
+    .klass-pill.is-wait { background: var(--paper-2); color: var(--muted); }
+
+    .archive-detail-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .archive-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .archive-detail-name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin: 0 0 4px;
+    }
+    .archive-detail-date { color: var(--muted); margin: 0 0 14px; }
+    .card.is-readonly .scale button { cursor: default; }
+    .card.is-readonly .scale button:disabled { opacity: 1; }
+
+    body.is-archive-view .tabs,
+    body.is-archive-view .panels,
+    body.is-archive-view #person-meta { display: none !important; }
+    #archive-panel[hidden] { display: none !important; }
+
     .chip {
       flex: 0 0 auto;
       display: inline-flex; align-items: center; gap: 8px;
@@ -418,6 +489,9 @@
       .chart-scroll svg { min-width: 0; }
       .chart-hint { display: none; }
       .modal-bg { align-items: center; }
+
+      body.is-archive-view .panels { display: none !important; }
+      body.is-archive-view .panel[hidden] { display: none !important; }
     }
 
     @media print {
@@ -431,6 +505,13 @@
       .chart-scroll svg { min-width: 0; width: 100%; }
       .print-only { display: block; }
       footer.credit { position: running(footer); }
+
+      body.is-archive-view .panels { display: none !important; }
+      body.is-archive-view .panel[hidden] { display: none !important; }
+      body.is-archive-view #archive-panel { display: block !important; }
+      body.is-archive-view #archive-list-view[hidden],
+      body.is-archive-view #archive-detail-view[hidden] { display: none !important; }
+      body.is-archive-view .archive-detail-bar { display: none !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -460,13 +541,17 @@
       </div>
     </header>
 
-    <div class="people-bar no-print" id="people-bar" role="list"></div>
+    <div class="people-row no-print" id="people-row">
+      <div class="people-bar" id="people-bar" role="list"></div>
+      <button type="button" class="chip chip-archived" id="btn-archived" hidden></button>
+    </div>
 
     <div class="person-meta no-print" id="person-meta" hidden>
       <label><span data-i18n="dateOptional">Fecha (opcional)</span>
         <input type="date" id="person-date" maxlength="10">
       </label>
       <button type="button" class="btn" id="btn-rename" data-i18n="rename">Renombrar</button>
+      <button type="button" class="btn" id="btn-archive" data-i18n="archive">Archivar</button>
       <button type="button" class="btn" id="btn-delete" data-i18n="delete">Eliminar</button>
     </div>
 
@@ -511,6 +596,42 @@
         <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.</p>
         <div class="print-only" id="print-scores"></div>
       </section>
+    </div>
+
+
+    <div id="archive-panel" hidden>
+      <div id="archive-list-view">
+        <div class="archive-head">
+          <h2 id="archive-title" data-i18n="archivedTitle">Archivados</h2>
+          <p class="hint" data-i18n="archiveHint">Las personas archivadas no aparecen en la lista principal ni en el gráfico de comparación.</p>
+        </div>
+        <div id="archive-list" class="archive-list"></div>
+      </div>
+      <div id="archive-detail-view" hidden>
+        <div class="archive-detail-bar no-print">
+          <button type="button" class="btn" id="btn-archive-back" data-i18n="backToArchived">Volver a archivados</button>
+          <div class="archive-detail-actions">
+            <button type="button" class="btn" id="btn-restore" data-i18n="restore">Restaurar</button>
+            <button type="button" class="btn btn-danger" id="btn-archive-delete" data-i18n="delete">Eliminar</button>
+          </div>
+        </div>
+        <p class="hint no-print" id="archive-readonly-hint" data-i18n="readOnly">Solo lectura</p>
+        <h2 class="archive-detail-name" id="archive-detail-name"></h2>
+        <p class="archive-detail-date" id="archive-detail-date"></p>
+        <div class="total-box is-wait" id="archive-total-box" data-class="incompleta" data-total="">
+          <p class="kicker" id="archive-total-kicker"></p>
+          <p class="score" id="archive-total-score">— <small>/ 120</small></p>
+          <p class="klass" id="archive-total-class"></p>
+          <p class="total-note" id="archive-total-note"></p>
+        </div>
+        <div id="archive-trait-list"></div>
+        <p class="chart-axis social" id="archive-axis-social" data-i18n="axisSocial">Personalidad Social</p>
+        <div class="chart-scroll" id="archive-chart-wrap">
+          <div id="archive-chart"></div>
+        </div>
+        <p class="chart-axis anti" id="archive-axis-anti" data-i18n="axisAnti">Personalidad Antisocial</p>
+        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.</p>
+      </div>
     </div>
 
     <footer class="credit" data-i18n="footer">Basado en la Carta de Política de la HCO del 27 de septiembre de 1966, La personalidad antisocial — L. Ron Hubbard.</footer>
@@ -593,7 +714,16 @@
       readFailed: "No se pudo leer el archivo: ",
       importTitle: "Importar datos",
       importConfirm: "Esto reemplazará las {old} persona(s) guardadas en este aparato por las {n} del archivo. ¿Continuar?",
-      langSwitch: "Idioma"
+      langSwitch: "Idioma",
+      archive: "Archivar",
+      archivedN: "Archivados ({n})",
+      archivedTitle: "Archivados",
+      archiveHint: "Las personas archivadas no aparecen en la lista principal ni en el gráfico de comparación.",
+      restore: "Restaurar",
+      backToArchived: "Volver a archivados",
+      readOnly: "Solo lectura",
+      noDate: "Sin fecha",
+      incomplete: "Incompleta"
     },
     en: {
       metaDesc: "A scale for rating 12 characteristics of the social and suppressive personality.",
@@ -652,7 +782,16 @@
       readFailed: "Could not read the file: ",
       importTitle: "Import data",
       importConfirm: "This will replace the {old} person(s) saved on this device with the {n} in the file. Continue?",
-      langSwitch: "Language"
+      langSwitch: "Language",
+      archive: "Archive",
+      archivedN: "Archived ({n})",
+      archivedTitle: "Archived",
+      archiveHint: "Archived people do not appear in the main list or on the comparison chart.",
+      restore: "Restore",
+      backToArchived: "Back to archived",
+      readOnly: "Read only",
+      noDate: "No date",
+      incomplete: "Incomplete"
     }
   };
 
@@ -873,7 +1012,7 @@
   var SCORE_COLORS = ["#9B1D18","#B3321A","#C25116","#C27812","#8A7A48","#5E8A4A","#3D8A55","#2C8452","#1F7A4D","#146C3C"];
   var STORE = "escala-personalidad-v1";
 
-  var state = { people: [], activeId: null, tab: "evaluar", openTrait: null };
+  var state = { people: [], activeId: null, tab: "evaluar", openTrait: null, view: "main", archiveViewId: null };
   var modalMode = null;
   var modalTargetId = null;
 
@@ -889,7 +1028,21 @@
     for (var i = 0; i < state.people.length; i++) if (state.people[i].id === id) return state.people[i];
     return null;
   }
-  function active() { return personById(state.activeId); }
+  function activePeople() {
+    return state.people.filter(function (p) { return !p.archived; });
+  }
+  function archivedPeople() {
+    return state.people.filter(function (p) { return !!p.archived; });
+  }
+  function firstActiveId() {
+    var list = activePeople();
+    return list[0] ? list[0].id : null;
+  }
+  function active() {
+    var p = personById(state.activeId);
+    if (!p || p.archived) return null;
+    return p;
+  }
   function blankScores() { return [null,null,null,null,null,null,null,null,null,null,null,null]; }
   function ratedCount(p) {
     var n = 0;
@@ -958,12 +1111,15 @@
         scores: scores,
         color: typeof src.color === "string" && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(src.color) ? src.color : pal.color,
         marker: okMarker.indexOf(marker) >= 0 ? marker : pal.marker,
-        visible: src.visible !== false
+        visible: src.visible !== false,
+        archived: src.archived === true
       });
     }
     state.people = people;
     var want = replaceActive ? (data.activeId || null) : (data.activeId || state.activeId);
-    state.activeId = personById(want) ? want : (people[0] ? people[0].id : null);
+    var wanted = personById(want);
+    if (wanted && !wanted.archived) state.activeId = want;
+    else state.activeId = firstActiveId();
   }
 
   function nextStyle() {
@@ -980,10 +1136,12 @@
     name = String(name || "").trim();
     if (!name) return;
     var pal = nextStyle();
-    var p = { id: uid(), name: name.slice(0, 80), date: date || "", scores: blankScores(), color: pal.color, marker: pal.marker, visible: true };
+    var p = { id: uid(), name: name.slice(0, 80), date: date || "", scores: blankScores(), color: pal.color, marker: pal.marker, visible: true, archived: false };
     state.people.push(p);
     state.activeId = p.id;
     state.openTrait = null;
+    state.view = "main";
+    state.archiveViewId = null;
     save(); render();
   }
   function renamePerson(id, name) {
@@ -994,14 +1152,81 @@
     save(); render();
   }
   function deletePerson(id) {
+    var wasArchiveView = state.archiveViewId === id;
     state.people = state.people.filter(function (p) { return p.id !== id; });
-    if (state.activeId === id) state.activeId = state.people[0] ? state.people[0].id : null;
+    if (state.activeId === id) state.activeId = firstActiveId();
+    if (wasArchiveView) {
+      state.archiveViewId = null;
+      state.view = archivedPeople().length ? "archive-list" : "main";
+    }
     save(); render();
+  }
+  function archivePerson(id) {
+    var p = personById(id);
+    if (!p || p.archived) return;
+    p.archived = true;
+    if (state.activeId === id) state.activeId = firstActiveId();
+    state.openTrait = null;
+    state.view = "main";
+    state.archiveViewId = null;
+    save(); render();
+  }
+  function restorePerson(id) {
+    var p = personById(id);
+    if (!p) return;
+    p.archived = false;
+    state.activeId = p.id;
+    state.view = "main";
+    state.archiveViewId = null;
+    state.openTrait = null;
+    save(); render();
+  }
+  function openArchivedList() {
+    state.view = "archive-list";
+    state.archiveViewId = null;
+    state.openTrait = null;
+    render();
+  }
+  function openArchivedPerson(id) {
+    var p = personById(id);
+    if (!p || !p.archived) return;
+    state.view = "archive-detail";
+    state.archiveViewId = id;
+    state.openTrait = null;
+    render();
   }
 
   /* ---------- render ---------- */
   function render() {
     renderPeople();
+    var archivePanel = document.getElementById("archive-panel");
+    var listView = document.getElementById("archive-list-view");
+    var detailView = document.getElementById("archive-detail-view");
+    if (state.view === "archive-list" || state.view === "archive-detail") {
+      document.body.classList.add("is-archive-view");
+      archivePanel.hidden = false;
+      document.getElementById("person-meta").hidden = true;
+      if (state.view === "archive-list") {
+        listView.hidden = false;
+        detailView.hidden = true;
+        renderArchiveList();
+      } else {
+        var ap = personById(state.archiveViewId);
+        if (!ap || !ap.archived) {
+          state.view = archivedPeople().length ? "archive-list" : "main";
+          state.archiveViewId = null;
+          return render();
+        }
+        listView.hidden = true;
+        detailView.hidden = false;
+        renderArchiveDetail(ap);
+      }
+      return;
+    }
+    document.body.classList.remove("is-archive-view");
+    archivePanel.hidden = true;
+    listView.hidden = false;
+    detailView.hidden = true;
     renderMeta();
     renderEmpty();
     renderProgress();
@@ -1010,85 +1235,60 @@
     renderVis();
     renderChart();
     renderPrint();
+    setTab(state.tab === "grafico" ? "grafico" : "evaluar");
   }
 
   function renderPeople() {
     var bar = document.getElementById("people-bar");
     var html = "";
-    state.people.forEach(function (p) {
-      html += '<button type="button" class="chip' + (p.id === state.activeId ? " is-active" : "") + '" role="listitem" data-act="select" data-id="' + esc(p.id) + '">';
+    activePeople().forEach(function (p) {
+      html += '<button type="button" class="chip' + (p.id === state.activeId && state.view === "main" ? " is-active" : "") + '" role="listitem" data-act="select" data-id="' + esc(p.id) + '">';
       html += '<span class="dot" style="background:' + esc(p.color) + '"></span>';
       html += '<span class="chip-name">' + esc(p.name) + "</span></button>";
     });
     html += '<button type="button" class="chip chip-add" data-act="add">' + t("addPersonPlus") + '</button>';
     bar.innerHTML = html;
-  }
-
-  function renderMeta() {
-    var p = active();
-    var box = document.getElementById("person-meta");
-    var date = document.getElementById("person-date");
-    if (!p) { box.hidden = true; return; }
-    box.hidden = false;
-    if (date.value !== (p.date || "")) date.value = p.date || "";
-  }
-
-  function renderEmpty() {
-    var empty = !state.people.length;
-    document.getElementById("evaluar-empty").hidden = !empty;
-    document.getElementById("evaluar-main").hidden = empty;
-  }
-
-  function renderProgress() {
-    var p = active();
-    var n = ratedCount(p);
-    document.getElementById("progress-label").textContent = n + "/12";
-    document.getElementById("progress-bar").style.width = (n / 12 * 100) + "%";
-  }
-
-  function renderTraits() {
-    var p = active();
-    var root = document.getElementById("trait-list");
-    if (!p) { root.innerHTML = ""; return; }
-    var html = "";
-    for (var i = 0; i < TRAIT_I18N.length; i++) {
-      var tr = traitView(i);
-      var val = p.scores[i];
-      var set = typeof val === "number";
-      var open = state.openTrait === i;
-      html += '<article class="card" data-trait="' + i + '">';
-      html += '<div class="card-top">';
-      html += '<div class="badge' + (set ? " is-set" : "") + '">' + (set ? val : tr.n) + "</div>";
-      html += '<div class="lab lab-anti">' + esc(tr.anti) + "</div>";
-      html += '<div class="lab lab-social">' + esc(tr.social) + "</div>";
-      html += "</div>";
-      html += '<div class="scale" role="radiogroup" aria-label="' + esc(t("scoreAria", { n: tr.n })) + '">';
-      for (var s = 1; s <= 10; s++) {
-        var on = set && val === s;
-        var style = on ? ' style="background:' + SCORE_COLORS[s-1] + '"' : "";
-        html += '<button type="button" class="' + (on ? "is-on" : "") + '" data-act="score" data-trait="' + i + '" data-score="' + s + '" aria-pressed="' + (on ? "true" : "false") + '"' + style + ">" + s + "</button>";
-      }
-      html += "</div>";
-      html += '<div class="scale-cap"><span class="l">' + t("scaleLow") + '</span><span class="r">' + t("scaleHigh") + "</span></div>";
-      html += '<button type="button" class="explain-btn" data-act="explain" data-trait="' + i + '" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? t("hideExplain") : t("showExplain")) + "</button>";
-      if (open) {
-        html += '<div class="explain">';
-        html += "<p>" + tr.antiHelp + "</p>";
-        html += "<p>" + tr.socialHelp + "</p>";
-        html += "</div>";
-      }
-      html += "</article>";
+    var btn = document.getElementById("btn-archived");
+    var n = archivedPeople().length;
+    if (n === 0) {
+      btn.hidden = true;
+      btn.classList.remove("is-active");
+      btn.textContent = "";
+    } else {
+      btn.hidden = false;
+      btn.textContent = t("archivedN", { n: n });
+      if (state.view === "archive-list" || state.view === "archive-detail") btn.classList.add("is-active");
+      else btn.classList.remove("is-active");
     }
-    root.innerHTML = html;
   }
 
-  function renderTotal() {
-    var p = active();
-    var box = document.getElementById("total-box");
-    var scoreEl = document.getElementById("total-score");
-    var classEl = document.getElementById("total-class");
-    var noteEl = document.getElementById("total-note");
-    var kicker = document.getElementById("total-kicker");
+  function renderArchiveList() {
+    var root = document.getElementById("archive-list");
+    var list = archivedPeople();
+    var html = "";
+    list.forEach(function (p) {
+      var tot = totalOf(p);
+      var k = klassOf(tot);
+      var score = tot == null ? ratedCount(p) + "/12" : tot + "/120";
+      var pill = tot == null ? t("incomplete") : klassLabel(k);
+      var pillClass = tot == null ? "is-wait" : (k === "supresiva" ? "is-sup" : "is-soc");
+      html += '<button type="button" class="archive-item" data-act="open-archived" data-id="' + esc(p.id) + '">';
+      html += '<div class="archive-item-top">';
+      html += '<div><div class="archive-item-name">' + esc(p.name) + '</div>';
+      html += '<div class="archive-item-date">' + esc(p.date || t("noDate")) + "</div></div>";
+      html += '<div class="archive-item-side"><div class="archive-item-score">' + esc(score) + "</div>";
+      html += '<span class="klass-pill ' + pillClass + '">' + esc(pill) + "</span></div>";
+      html += "</div></button>";
+    });
+    root.innerHTML = html || ('<p class="hint">' + esc(t("archivedTitle")) + "</p>");
+  }
+
+  function fillTotal(ids, p) {
+    var box = document.getElementById(ids.box);
+    var scoreEl = document.getElementById(ids.score);
+    var classEl = document.getElementById(ids.klass);
+    var noteEl = document.getElementById(ids.note);
+    var kicker = document.getElementById(ids.kicker);
     box.className = "total-box";
     if (!p) {
       kicker.textContent = t("total");
@@ -1121,11 +1321,97 @@
     box.setAttribute("data-total", String(tot));
   }
 
+  function traitsHtml(p, readonly) {
+    var html = "";
+    for (var i = 0; i < TRAIT_I18N.length; i++) {
+      var tr = traitView(i);
+      var val = p.scores[i];
+      var set = typeof val === "number";
+      var open = state.openTrait === i;
+      html += '<article class="card' + (readonly ? " is-readonly" : "") + '" data-trait="' + i + '">';
+      html += '<div class="card-top">';
+      html += '<div class="badge' + (set ? " is-set" : "") + '">' + (set ? val : tr.n) + "</div>";
+      html += '<div class="lab lab-anti">' + esc(tr.anti) + "</div>";
+      html += '<div class="lab lab-social">' + esc(tr.social) + "</div>";
+      html += "</div>";
+      html += '<div class="scale" role="radiogroup" aria-label="' + esc(t("scoreAria", { n: tr.n })) + '">';
+      for (var s = 1; s <= 10; s++) {
+        var on = set && val === s;
+        var style = on ? ' style="background:' + SCORE_COLORS[s-1] + '"' : "";
+        html += '<button type="button" class="' + (on ? "is-on" : "") + '" data-act="score" data-trait="' + i + '" data-score="' + s + '" aria-pressed="' + (on ? "true" : "false") + '"' + (readonly ? " disabled" : "") + style + ">" + s + "</button>";
+      }
+      html += "</div>";
+      html += '<div class="scale-cap"><span class="l">' + t("scaleLow") + '</span><span class="r">' + t("scaleHigh") + "</span></div>";
+      html += '<button type="button" class="explain-btn" data-act="explain" data-trait="' + i + '" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? t("hideExplain") : t("showExplain")) + "</button>";
+      if (open) {
+        html += '<div class="explain">';
+        html += "<p>" + tr.antiHelp + "</p>";
+        html += "<p>" + tr.socialHelp + "</p>";
+        html += "</div>";
+      }
+      html += "</article>";
+    }
+    return html;
+  }
+
+  function renderArchiveDetail(p) {
+    document.getElementById("archive-detail-name").textContent = p.name;
+    document.getElementById("archive-detail-date").textContent = p.date || t("noDate");
+    fillTotal({
+      box: "archive-total-box",
+      score: "archive-total-score",
+      klass: "archive-total-class",
+      note: "archive-total-note",
+      kicker: "archive-total-kicker"
+    }, p);
+    document.getElementById("archive-trait-list").innerHTML = traitsHtml(p, true);
+    renderChart("archive-chart", [p]);
+  }
+
+  function renderMeta() {
+    var p = active();
+    var box = document.getElementById("person-meta");
+    var date = document.getElementById("person-date");
+    if (!p) { box.hidden = true; return; }
+    box.hidden = false;
+    if (date.value !== (p.date || "")) date.value = p.date || "";
+  }
+
+  function renderEmpty() {
+    var empty = !activePeople().length;
+    document.getElementById("evaluar-empty").hidden = !empty;
+    document.getElementById("evaluar-main").hidden = empty;
+  }
+
+  function renderProgress() {
+    var p = active();
+    var n = ratedCount(p);
+    document.getElementById("progress-label").textContent = n + "/12";
+    document.getElementById("progress-bar").style.width = (n / 12 * 100) + "%";
+  }
+
+  function renderTraits() {
+    var p = active();
+    var root = document.getElementById("trait-list");
+    if (!p) { root.innerHTML = ""; return; }
+    root.innerHTML = traitsHtml(p, false);
+  }
+
+  function renderTotal() {
+    fillTotal({
+      box: "total-box",
+      score: "total-score",
+      klass: "total-class",
+      note: "total-note",
+      kicker: "total-kicker"
+    }, active());
+  }
+
   function renderVis() {
     var row = document.getElementById("vis-row");
-    if (!state.people.length) { row.innerHTML = ""; return; }
+    if (!activePeople().length) { row.innerHTML = ""; return; }
     var html = "";
-    state.people.forEach(function (p) {
+    activePeople().forEach(function (p) {
       html += '<label><input type="checkbox" data-act="vis" data-id="' + esc(p.id) + '"' + (p.visible ? " checked" : "") + ">";
       html += '<span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + esc(p.color) + '"></span>';
       html += esc(p.name) + "</label>";
@@ -1173,8 +1459,9 @@
     return plotTop + ((10 - score) / 9) * plotH;
   }
 
-  function renderChart() {
-    var host = document.getElementById("chart");
+  function renderChart(hostId, shownPeople) {
+    var host = document.getElementById(hostId || "chart");
+    if (!host) return;
     var W = 1180, H = 620;
     var mL = 44, mR = 16, mT = 118, mB = 108;
     var plotL = mL, plotR = W - mR, plotT = mT, plotB = H - mB;
@@ -1222,7 +1509,7 @@
     }
 
     /* people lines */
-    var shown = state.people.filter(function (p) { return p.visible; });
+    var shown = shownPeople || activePeople().filter(function (p) { return p.visible; });
     shown.forEach(function (p, pi) {
       var pts = [];
       for (var i = 0; i < 12; i++) {
@@ -1267,9 +1554,9 @@
 
   function renderPrint() {
     var el = document.getElementById("print-scores");
-    if (!state.people.length) { el.innerHTML = ""; return; }
+    if (!activePeople().length) { el.innerHTML = ""; return; }
     var html = "<h2 style=\"font-family:var(--serif);font-size:1.1rem\">" + t("summary") + "</h2>";
-    state.people.forEach(function (p) {
+    activePeople().forEach(function (p) {
       var tot = totalOf(p);
       var line = tot == null
         ? ratedCount(p) + t("incomplete12")
@@ -1320,8 +1607,8 @@
       fields: '<label for="f-name">' + t("nameLabel") + '</label><input id="f-name" type="text" maxlength="80" required value="'+esc(p.name)+'">'
     });
   }
-  function promptDelete() {
-    var p = active();
+  function promptDelete(id) {
+    var p = id ? personById(id) : active();
     if (!p) return;
     openModal({
       mode: "delete",
@@ -1343,12 +1630,41 @@
     else if (act === "select") {
       state.activeId = btn.getAttribute("data-id");
       state.openTrait = null;
+      state.view = "main";
+      state.archiveViewId = null;
       save(); render();
     }
   });
   document.getElementById("btn-add-empty").addEventListener("click", promptAdd);
   document.getElementById("btn-rename").addEventListener("click", promptRename);
-  document.getElementById("btn-delete").addEventListener("click", promptDelete);
+  document.getElementById("btn-archive").addEventListener("click", function () {
+    var p = active();
+    if (p) archivePerson(p.id);
+  });
+  document.getElementById("btn-delete").addEventListener("click", function () { promptDelete(); });
+  document.getElementById("btn-archived").addEventListener("click", openArchivedList);
+  document.getElementById("btn-archive-back").addEventListener("click", openArchivedList);
+  document.getElementById("btn-restore").addEventListener("click", function () {
+    if (state.archiveViewId) restorePerson(state.archiveViewId);
+  });
+  document.getElementById("btn-archive-delete").addEventListener("click", function () {
+    if (state.archiveViewId) promptDelete(state.archiveViewId);
+  });
+  document.getElementById("archive-list").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act=open-archived]");
+    if (!btn) return;
+    openArchivedPerson(btn.getAttribute("data-id"));
+  });
+  document.getElementById("archive-trait-list").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.getAttribute("data-act") !== "explain") return;
+    var i = Number(btn.getAttribute("data-trait"));
+    if (isNaN(i)) return;
+    state.openTrait = state.openTrait === i ? null : i;
+    var ap = personById(state.archiveViewId);
+    if (ap) renderArchiveDetail(ap);
+  });
   document.getElementById("person-date").addEventListener("change", function () {
     var p = active();
     if (!p) return;
@@ -1499,9 +1815,13 @@
 
   /* Expose a tiny test hook (no network, local only) */
   window.__escala = {
-    getState: function () { return JSON.parse(JSON.stringify({ people: state.people, activeId: state.activeId, tab: state.tab })); },
+    getState: function () { return JSON.parse(JSON.stringify({ people: state.people, activeId: state.activeId, tab: state.tab, view: state.view, archiveViewId: state.archiveViewId })); },
     setTab: setTab,
     addPerson: addPerson,
+    archivePerson: archivePerson,
+    restorePerson: restorePerson,
+    openArchivedList: openArchivedList,
+    openArchivedPerson: openArchivedPerson,
     setScores: function (id, scores) {
       var p = personById(id);
       if (!p) return;
