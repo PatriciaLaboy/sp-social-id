@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Escala para evaluar 12 características de la personalidad social y supresiva.">
+  <meta name="theme-color" content="#F4EFE6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SP/Social id">
+  <meta name="application-name" content="SP/Social id App">
+  <title>SP/Social id App</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <style>
+    :root {
+      --paper: #F4EFE6;
+      --paper-2: #EBE4D8;
+      --surface: #FFFCF7;
+      --ink: #1C1915;
+      --muted: #5E584F;
+      --line: #D8D0C4;
+      --line-strong: #C4BBAE;
+      --social: #1B6B45;
+      --social-bg: #E6F4EC;
+      --sup: #9B1D18;
+      --sup-bg: #F8E7E5;
+      --navy: #243665;
+      --gold: #A67C3E;
+      --gold-soft: #F3E6CC;
+      --shadow: 0 1px 2px rgba(28,25,21,.06), 0 10px 28px rgba(28,25,21,.07);
+      --radius: 16px;
+      --touch: 44px;
+      --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.45;
+      min-height: 100dvh;
+      padding: calc(12px + var(--safe-t)) 16px calc(24px + var(--safe-b));
+      padding-left: max(16px, var(--safe-l));
+      padding-right: max(16px, var(--safe-r));
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    header.app-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+    .brand h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .brand p { margin: 0; color: var(--muted); font-size: .92rem; max-width: 36em; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .brand-row h1 { margin: 0; flex: 1 1 auto; }
+    .lang-switch {
+      flex: 0 0 auto;
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
+    }
+    .lang-switch button {
+      min-width: 44px;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 0;
+      background: transparent;
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      color: var(--muted);
+      touch-action: manipulation;
+    }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      min-height: var(--touch);
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
+      font-weight: 600;
+      font-size: .92rem;
+      touch-action: manipulation;
+    }
+    .btn:hover { background: #fff; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-primary:hover { background: #1b2c54; }
+    .btn-danger { background: var(--sup); color: #fff; border-color: var(--sup); }
+    .btn-ghost { background: transparent; box-shadow: none; }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+    .people-bar {
+      display: flex; gap: 8px; align-items: center;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding: 4px 0 12px; margin: 0 -4px;
+    }
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: var(--touch);
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: .92rem;
+      touch-action: manipulation;
+      max-width: 220px;
+    }
+    .chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 2px #fff; }
+    .chip .chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chip.is-active { border-color: var(--navy); background: #eef1f7; box-shadow: 0 0 0 2px rgba(36,54,101,.18); }
+    .chip-add { border-style: dashed; color: var(--navy); }
+
+    .person-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .person-meta label { font-size: .88rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .person-meta input[type="date"] {
+      min-height: var(--touch);
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--paper-2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .tabs button {
+      min-height: var(--touch);
+      border: 0;
+      background: transparent;
+      border-radius: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      touch-action: manipulation;
+    }
+    .tabs button[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .panel[hidden] { display: none !important; }
+
+    .progress {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 0 0 12px; font-size: .95rem;
+    }
+    .progress strong { font-variant-numeric: tabular-nums; }
+    .track { height: 6px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .track > span { display: block; height: 100%; background: var(--navy); width: 0%; border-radius: inherit; transition: width .25s ease; }
+
+    .hint { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px 12px;
+      margin-bottom: 12px;
+    }
+    .card-top { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: start; margin-bottom: 10px; }
+    .badge {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: var(--paper-2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge.is-set { background: var(--navy); color: #fff; }
+    .lab { font-size: .92rem; font-weight: 650; line-height: 1.3; }
+    .lab-anti { color: var(--sup); text-align: left; }
+    .lab-social { color: var(--social); text-align: right; }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .scale button {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      touch-action: manipulation;
+    }
+    .scale button.is-on { color: #fff; border-color: transparent; }
+    .scale-cap { display: flex; justify-content: space-between; margin: 6px 2px 0; font-size: .75rem; letter-spacing: .02em; text-transform: uppercase; font-weight: 700; }
+    .scale-cap .l { color: var(--sup); }
+    .scale-cap .r { color: var(--social); }
+
+    .explain-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 8px;
+      padding: 8px 2px;
+      min-height: 36px;
+      border: 0; background: none;
+      color: var(--navy);
+      font-weight: 650;
+      font-size: .88rem;
+      touch-action: manipulation;
+    }
+    .explain { margin: 0; padding: 0 0 4px; color: var(--muted); font-size: .9rem; }
+    .explain p { margin: 8px 0 0; }
+    .explain b { color: var(--ink); font-weight: 700; }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+    }
+    .empty h2 { font-family: var(--serif); color: var(--ink); font-size: 1.25rem; margin: 0 0 8px; font-weight: 600; }
+    .empty p { margin: 0 0 16px; }
+
+    .total-box {
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .total-box .kicker { font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+    .total-box .score {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+    .total-box .score small { font-size: 1.15rem; color: var(--muted); font-weight: 500; }
+    .total-box .klass {
+      margin: 10px 0 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .total-box.is-sup { background: var(--sup-bg); border-color: #e4b8b4; }
+    .total-box.is-sup .klass, .total-box.is-sup .score { color: var(--sup); }
+    .total-box.is-soc { background: var(--social-bg); border-color: #b7dcc6; }
+    .total-box.is-soc .klass, .total-box.is-soc .score { color: var(--social); }
+    .total-box.is-wait .score { font-size: 2.1rem; color: var(--navy); }
+    .total-note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+
+    .vis-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .vis-row label {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 40px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); font-size: .88rem; font-weight: 650;
+    }
+    .vis-row input { width: 18px; height: 18px; accent-color: var(--navy); }
+
+
+    .chart-axis {
+      text-align: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0;
+      padding: 2px 8px;
+    }
+    .chart-axis.social { color: var(--social); padding-bottom: 6px; }
+    .chart-axis.anti { color: var(--sup); padding-top: 8px; }
+
+    .chart-scroll {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 8px 8px 4px;
+    }
+    .chart-scroll svg { display: block; min-width: 980px; width: 100%; height: auto; }
+    .chart-hint { margin: 8px 0 0; color: var(--muted); font-size: .8rem; }
+
+    footer.credit {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(28,25,21,.45);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 16px 16px calc(16px + var(--safe-b));
+      z-index: 40;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal {
+      background: var(--surface);
+      width: 100%; max-width: 420px;
+      border-radius: 20px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 16px 48px rgba(28,25,21,.25);
+    }
+    .modal h2 { font-family: var(--serif); font-size: 1.3rem; margin: 0 0 12px; font-weight: 600; }
+    .modal p { margin: 0 0 14px; color: var(--muted); }
+    .modal label { display: block; font-size: .88rem; font-weight: 650; margin: 0 0 6px; }
+    .modal input[type="text"], .modal input[type="date"] {
+      width: 100%; min-height: var(--touch);
+      padding: 0 12px; margin-bottom: 12px;
+      border: 1px solid var(--line-strong); border-radius: 10px;
+      background: #fff; font-size: 16px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+
+    .print-only { display: none; }
+
+    @media (min-width: 900px) {
+      body { padding-top: calc(20px + var(--safe-t)); }
+      .brand h1 { font-size: 2rem; }
+      .tabs { display: none; }
+      .panels {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+        grid-template-areas:
+          "evaluar summary"
+          "chart chart";
+        gap: 22px;
+        align-items: start;
+      }
+      #panel-evaluar {
+        grid-area: evaluar;
+        max-height: min(560px, calc(100dvh - 22rem));
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      #panel-summary { grid-area: summary; position: sticky; top: 12px; }
+      #panel-chart { grid-area: chart; }
+      .panel[hidden] { display: block !important; }
+      .chart-scroll svg { min-width: 0; }
+      .chart-hint { display: none; }
+      .modal-bg { align-items: center; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 12px; color: #000; }
+      .no-print, .tabs, .tools, .chip-add, .explain-btn, .explain, .chart-hint, .btn { display: none !important; }
+      .panel[hidden] { display: block !important; }
+      .panels { display: block; }
+      #panel-chart { position: static; }
+      .card, .total-box, .chart-scroll { box-shadow: none; break-inside: avoid; }
+      .chart-scroll { overflow: visible; }
+      .chart-scroll svg { min-width: 0; width: 100%; }
+      .print-only { display: block; }
+      footer.credit { position: running(footer); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="app-head">
+      <div class="brand">
+        <div class="brand-row">
+          <h1>SP/Social id App</h1>
+          <div class="lang-switch no-print" id="lang-switch" role="group" aria-label="Idioma">
+            <button type="button" id="btn-lang-es" aria-pressed="true">ES</button>
+            <button type="button" id="btn-lang-en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <p data-i18n="subtitle">Califica 12 características del 1 (supresiva) al 10 (social). El total y la clasificación aparecen al completar las 12.</p>
+      </div>
+      <div class="tools no-print">
+        <button type="button" class="btn" id="btn-export" data-i18n="export">Exportar</button>
+        <button type="button" class="btn" id="btn-import" data-i18n="import">Importar</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+        <button type="button" class="btn" id="btn-print" data-i18n="print">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="people-bar no-print" id="people-bar" role="list"></div>
+
+    <div class="person-meta no-print" id="person-meta" hidden>
+      <label><span data-i18n="dateOptional">Fecha (opcional)</span>
+        <input type="date" id="person-date" maxlength="10">
+      </label>
+      <button type="button" class="btn" id="btn-rename" data-i18n="rename">Renombrar</button>
+      <button type="button" class="btn" id="btn-delete" data-i18n="delete">Eliminar</button>
+    </div>
+
+    <nav class="tabs no-print" role="tablist" data-i18n-aria="sections" aria-label="Secciones">
+      <button type="button" role="tab" id="tab-evaluar" aria-controls="panel-evaluar" aria-selected="true" data-i18n="evaluate">Evaluar</button>
+      <button type="button" role="tab" id="tab-grafico" aria-controls="panel-summary" aria-selected="false" data-i18n="chart">Gráfico</button>
+    </nav>
+
+    <div class="panels">
+      <section class="panel" id="panel-evaluar" role="tabpanel" aria-labelledby="tab-evaluar">
+        <div id="evaluar-empty" class="empty" hidden>
+          <h2 data-i18n="emptyTitle">Empieza por una persona</h2>
+          <p data-i18n="emptyText">Añade un nombre para calificar las 12 características y ver el gráfico.</p>
+          <button type="button" class="btn btn-primary" id="btn-add-empty" data-i18n="addPerson">Añadir persona</button>
+        </div>
+        <div id="evaluar-main">
+          <div class="progress">
+            <span data-i18n="progress">Progreso</span>
+            <strong id="progress-label">0/12</strong>
+          </div>
+          <div class="track" aria-hidden="true"><span id="progress-bar"></span></div>
+          <p class="hint" data-i18n="hint">1 es claramente una característica supresiva; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.</p>
+          <div id="trait-list"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-grafico" hidden>
+        <div class="total-box is-wait" id="total-box" data-class="incompleta" data-total="">
+          <p class="kicker" id="total-kicker" data-i18n="totalActive">Total de la persona activa</p>
+          <p class="score" id="total-score">— <small>/ 120</small></p>
+          <p class="klass" id="total-class" data-i18n="complete12">Completa las 12 características</p>
+          <p class="total-note" id="total-note"></p>
+        </div>
+        <div class="vis-row" id="vis-row"></div>
+      </section>
+      <section class="panel" id="panel-chart" role="tabpanel" aria-labelledby="tab-grafico" hidden>
+        <p class="chart-axis social" id="axis-social" data-i18n="axisSocial">Personalidad Social</p>
+        <div class="chart-scroll" id="chart-wrap">
+          <div id="chart"></div>
+        </div>
+        <p class="chart-axis anti" id="axis-anti" data-i18n="axisAnti">Personalidad Antisocial</p>
+        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.</p>
+        <div class="print-only" id="print-scores"></div>
+      </section>
+    </div>
+
+    <footer class="credit" data-i18n="footer">Basado en la Carta de Política de la HCO del 27 de septiembre de 1966, La personalidad antisocial — L. Ron Hubbard.</footer>
+  </div>
+
+  <div class="modal-bg no-print" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Añadir persona</h2>
+      <p id="modal-text"></p>
+      <form id="modal-form">
+        <div id="modal-fields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="modal-cancel" data-i18n="cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="modal-ok" data-i18n="save">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var LANG_STORE = "sp-social-id-lang";
+  var I18N = {
+    es: {
+      metaDesc: "Escala para evaluar 12 características de la personalidad social y supresiva.",
+      subtitle: "Califica 12 características del 1 (supresiva) al 10 (social). El total y la clasificación aparecen al completar las 12.",
+      export: "Exportar",
+      import: "Importar",
+      print: "Imprimir / PDF",
+      dateOptional: "Fecha (opcional)",
+      rename: "Renombrar",
+      "delete": "Eliminar",
+      sections: "Secciones",
+      evaluate: "Evaluar",
+      chart: "Gráfico",
+      emptyTitle: "Empieza por una persona",
+      emptyText: "Añade un nombre para calificar las 12 características y ver el gráfico.",
+      addPerson: "Añadir persona",
+      addPersonPlus: "+ Añadir persona",
+      progress: "Progreso",
+      hint: "1 es claramente una característica supresiva; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.",
+      totalActive: "Total de la persona activa",
+      complete12: "Completa las 12 características",
+      axisSocial: "Personalidad Social",
+      axisAnti: "Personalidad Antisocial",
+      chartHint: "En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.",
+      footer: "Basado en la Carta de Política de la HCO del 27 de septiembre de 1966, La personalidad antisocial — L. Ron Hubbard.",
+      cancel: "Cancelar",
+      save: "Guardar",
+      klassSup: "Personalidad Supresiva",
+      klassSoc: "Personalidad Social",
+      invalidFile: "Archivo no válido",
+      invalidScore: "Puntuación no válida",
+      unnamed: "Sin nombre",
+      scoreAria: "Puntuación de la característica {n}",
+      scaleLow: "1 · supresiva",
+      scaleHigh: "social · 10",
+      hideExplain: "▾ Ocultar explicación",
+      showExplain: "▸ Qué significa",
+      total: "Total",
+      addToStart: "Añade una persona para empezar",
+      totalOf: "Total de {name}",
+      of12traits: "/ 12 características",
+      finishToSee: "Completa las 12 para ver el total y la clasificación",
+      totalHiddenNote: "El total (máximo 120) y la clasificación no se muestran hasta que las 12 tengan una puntuación.",
+      noteSup: "60 puntos o menos se clasifica como personalidad supresiva.",
+      noteSoc: "Más de 60 puntos se clasifica como personalidad social.",
+      chartAria: "Gráfico de las 12 características, escala del 1 al 10",
+      threshold: "umbral 5 · 60 pts",
+      chartEmpty: "Marca al menos una persona para verla en el gráfico.",
+      summary: "Resumen",
+      incomplete12: "/12 características (incompleta)",
+      nameLabel: "Nombre",
+      namePlaceholder: "Ej. Ana",
+      deletePerson: "Eliminar persona",
+      deleteConfirm: "¿Eliminar a «{name}» y su evaluación? Esta acción no se puede deshacer.",
+      importFailed: "No se pudo importar: ",
+      readFailed: "No se pudo leer el archivo: ",
+      importTitle: "Importar datos",
+      importConfirm: "Esto reemplazará las {old} persona(s) guardadas en este aparato por las {n} del archivo. ¿Continuar?",
+      langSwitch: "Idioma"
+    },
+    en: {
+      metaDesc: "A scale for rating 12 characteristics of the social and suppressive personality.",
+      subtitle: "Rate 12 characteristics from 1 (suppressive) to 10 (social). The total and the classification appear once all 12 are complete.",
+      export: "Export",
+      import: "Import",
+      print: "Print / PDF",
+      dateOptional: "Date (optional)",
+      rename: "Rename",
+      "delete": "Delete",
+      sections: "Sections",
+      evaluate: "Rate",
+      chart: "Chart",
+      emptyTitle: "Start with a person",
+      emptyText: "Add a name to rate the 12 characteristics and see the chart.",
+      addPerson: "Add person",
+      addPersonPlus: "+ Add person",
+      progress: "Progress",
+      hint: "1 is clearly a suppressive characteristic; 10 is clearly social. The numbers in between are a gradual scale. Tap a characteristic to read a short explanation.",
+      totalActive: "Total for the active person",
+      complete12: "Complete all 12 characteristics",
+      axisSocial: "Social Personality",
+      axisAnti: "Antisocial Personality",
+      chartHint: "On a phone, swipe the chart sideways to see all 12 columns. The line at 5 points equals a total of 60.",
+      footer: "Based on HCO Policy Letter of 27 September 1966, The Antisocial Personality — L. Ron Hubbard.",
+      cancel: "Cancel",
+      save: "Save",
+      klassSup: "Suppressive Personality",
+      klassSoc: "Social Personality",
+      invalidFile: "Invalid file",
+      invalidScore: "Invalid score",
+      unnamed: "Unnamed",
+      scoreAria: "Score for characteristic {n}",
+      scaleLow: "1 · suppressive",
+      scaleHigh: "social · 10",
+      hideExplain: "▾ Hide explanation",
+      showExplain: "▸ What this means",
+      total: "Total",
+      addToStart: "Add a person to get started",
+      totalOf: "Total for {name}",
+      of12traits: "/ 12 characteristics",
+      finishToSee: "Complete all 12 to see the total and the classification",
+      totalHiddenNote: "The total (maximum 120) and the classification are not shown until all 12 have a score.",
+      noteSup: "60 points or fewer is classified as a suppressive personality.",
+      noteSoc: "More than 60 points is classified as a social personality.",
+      chartAria: "Chart of the 12 characteristics, scale from 1 to 10",
+      threshold: "threshold 5 · 60 pts",
+      chartEmpty: "Check at least one person to show them on the chart.",
+      summary: "Summary",
+      incomplete12: "/12 characteristics (incomplete)",
+      nameLabel: "Name",
+      namePlaceholder: "E.g. Ana",
+      deletePerson: "Delete person",
+      deleteConfirm: "Delete “{name}” and this evaluation? This cannot be undone.",
+      importFailed: "Could not import: ",
+      readFailed: "Could not read the file: ",
+      importTitle: "Import data",
+      importConfirm: "This will replace the {old} person(s) saved on this device with the {n} in the file. Continue?",
+      langSwitch: "Language"
+    }
+  };
+
+  var TRAIT_I18N = [
+    { n: 1,
+      anti: { es: "Generalidades, todo el mundo", en: "Generalities, everybody" },
+      social: { es: "Concretamente, específico", en: "Specific, concrete" },
+      antiHelp: {
+        es: "En el polo supresivo, habla en términos vagos —«dicen», «todo el mundo»— sin señalar una fuente concreta.",
+        en: "On the suppressive pole, the person speaks in vague terms —“they say,” “everybody”— without pointing to a concrete source."
+      },
+      socialHelp: {
+        es: "En el polo social, es concreto al relatar un hecho y nombra a la persona, el medio o la fuente cuando puede.",
+        en: "On the social pole, the person is concrete when recounting a fact and names the person, the outlet, or the source when possible."
+      }
+    },
+    { n: 2,
+      anti: { es: "Malas noticias", en: "Bad news" },
+      social: { es: "Buenas noticias", en: "Good news" },
+      antiHelp: {
+        es: "En el polo supresivo, se ocupa sobre todo de críticas, malas noticias e invalidación, y casi nunca transmite algo elogioso.",
+        en: "On the suppressive pole, the person deals mainly in criticism, bad news, and invalidation, and almost never passes along anything complimentary."
+      },
+      socialHelp: {
+        es: "En el polo social, prefiere pasar buenas noticias y tiende a tranquilizar antes que a criticar.",
+        en: "On the social pole, the person prefers to pass along good news and tends to soothe rather than to criticize."
+      }
+    },
+    { n: 3,
+      anti: { es: "Altera la comunicación", en: "Alters communication" },
+      social: { es: "Comunicación tal cual", en: "Communication as is" },
+      antiHelp: {
+        es: "En el polo supresivo, cambia los mensajes para empeorarlos y retiene o inventa malas noticias.",
+        en: "On the suppressive pole, the person changes messages to make them worse and withholds or invents bad news."
+      },
+      socialHelp: {
+        es: "En el polo social, transmite la comunicación con poca alteración y, si omite algo, suele ser lo ofensivo.",
+        en: "On the social pole, the person passes on communication with little alteration and, if something is omitted, it is usually what is offensive."
+      }
+    },
+    { n: 4,
+      anti: { es: "No responde al tratamiento", en: "Does not respond to treatment" },
+      social: { es: "Responde al tratamiento", en: "Responds to treatment" },
+      antiHelp: {
+        es: "En el polo supresivo, no mejora con tratamiento, reforma ni psicoterapia.",
+        en: "On the suppressive pole, the person does not improve with treatment, reform, or psychotherapy."
+      },
+      socialHelp: {
+        es: "En el polo social, responde bien al tratamiento y puede cambiar de conducta cuando se le señala.",
+        en: "On the social pole, the person responds well to treatment and can change behavior when it is pointed out."
+      }
+    },
+    { n: 5,
+      anti: { es: "Amigos/socios enfermos", en: "Sick friends/associates" },
+      social: { es: "Amigos saludables", en: "Healthy friends" },
+      antiHelp: {
+        es: "En el polo supresivo, quienes le rodean suelen estar enfermos, acobardados o fracasando, y no se estabilizan a su lado.",
+        en: "On the suppressive pole, those around the person tend to be ill, cowed, or failing, and do not stabilize beside the person."
+      },
+      socialHelp: {
+        es: "En el polo social, sus amigos y compañeros tienden a estar bien, y su presencia suele ir acompañada de mejor salud o éxito.",
+        en: "On the social pole, friends and associates tend to be well, and the person's presence is often accompanied by better health or success."
+      }
+    },
+    { n: 6,
+      anti: { es: "Selecciona el blanco equivocado", en: "Selects the wrong target" },
+      social: { es: "Selecciona el blanco correcto", en: "Selects the right target" },
+      antiHelp: {
+        es: "En el polo supresivo, culpa a un blanco equivocado en lugar de a la causa real del problema.",
+        en: "On the suppressive pole, the person blames the wrong target instead of the real cause of the problem."
+      },
+      socialHelp: {
+        es: "En el polo social, identifica el objetivo correcto y se ocupa de arreglar lo que realmente está mal.",
+        en: "On the social pole, the person identifies the right objective and sets about fixing what is actually wrong."
+      }
+    },
+    { n: 7,
+      anti: { es: "No concluye ciclos de acción", en: "Does not complete cycles of action" },
+      social: { es: "Termina ciclos de acción", en: "Completes cycles of action" },
+      antiHelp: {
+        es: "En el polo supresivo, no termina lo que empieza y queda rodeado de proyectos incompletos.",
+        en: "On the suppressive pole, the person does not finish what is started and ends up surrounded by incomplete projects."
+      },
+      socialHelp: {
+        es: "En el polo social, por lo general termina los ciclos de acción que comienza, cuando es posible.",
+        en: "On the social pole, the person generally finishes the cycles of action that are begun, when possible."
+      }
+    },
+    { n: 8,
+      anti: { es: "Confiesa sin responsabilidad", en: "Confesses without responsibility" },
+      social: { es: "Confiesa con responsabilidad", en: "Confesses with responsibility" },
+      antiHelp: {
+        es: "En el polo supresivo, puede admitir hechos graves sin sentir responsabilidad, remordimiento ni vergüenza.",
+        en: "On the suppressive pole, the person can admit serious facts without feeling responsibility, remorse, or shame."
+      },
+      socialHelp: {
+        es: "En el polo social, se responsabiliza de sus errores y siente vergüenza por sus faltas.",
+        en: "On the social pole, the person takes responsibility for mistakes and feels shame for wrongdoing."
+      }
+    },
+    { n: 9,
+      anti: { es: "Apoya grupos destructivos", en: "Supports destructive groups" },
+      social: { es: "Apoya grupos de mejoramiento", en: "Supports improvement groups" },
+      antiHelp: {
+        es: "En el polo supresivo, apoya a grupos destructivos y ataca a los grupos constructivos o de mejoramiento.",
+        en: "On the suppressive pole, the person supports destructive groups and attacks constructive or improvement groups."
+      },
+      socialHelp: {
+        es: "En el polo social, apoya a los grupos constructivos y se opone a los destructivos.",
+        en: "On the social pole, the person supports constructive groups and opposes destructive ones."
+      }
+    },
+    { n: 10,
+      anti: { es: "Apoya acciones destructivas", en: "Supports destructive actions" },
+      social: { es: "Apoya acciones constructivas", en: "Supports constructive actions" },
+      antiHelp: {
+        es: "En el polo supresivo, aprueba las acciones destructivas y lucha contra las constructivas o de ayuda.",
+        en: "On the suppressive pole, the person approves of destructive actions and fights constructive or helpful ones."
+      },
+      socialHelp: {
+        es: "En el polo social, protesta contra las acciones destructivas y apoya las de construcción o ayuda.",
+        en: "On the social pole, the person protests destructive actions and supports construction or help."
+      }
+    },
+    { n: 11,
+      anti: { es: "Apoya actividades que destruyen", en: "Supports activities that destroy" },
+      social: { es: "Apoya actividades constructivas", en: "Supports constructive activities" },
+      antiHelp: {
+        es: "En el polo supresivo, colabora en actividades que destruyen presentándolas como si fueran de ayuda.",
+        en: "On the suppressive pole, the person collaborates in activities that destroy while presenting them as if they were help."
+      },
+      socialHelp: {
+        es: "En el polo social, ayuda a los demás y se opone a lo que les hace daño.",
+        en: "On the social pole, the person helps others and opposes what harms them."
+      }
+    },
+    { n: 12,
+      anti: { es: "No respeta la propiedad privada", en: "Does not respect private property" },
+      social: { es: "Respeta la propiedad privada", en: "Respects private property" },
+      antiHelp: {
+        es: "En el polo supresivo, no reconoce que alguien posea algo y trata la propiedad como si nadie la tuviera de verdad.",
+        en: "On the suppressive pole, the person does not recognize that someone owns something and treats property as if no one really had it."
+      },
+      socialHelp: {
+        es: "En el polo social, reconoce que la propiedad pertenece a alguien e impide o desaprueba el robo o el abuso.",
+        en: "On the social pole, the person recognizes that property belongs to someone and prevents or disapproves of theft or abuse."
+      }
+    }
+  ];
+
+  function loadLang() {
+    try {
+      var v = localStorage.getItem(LANG_STORE);
+      if (v === "en" || v === "es") return v;
+    } catch (e) {}
+    return "es";
+  }
+  function saveLang() {
+    try { localStorage.setItem(LANG_STORE, lang); } catch (e) {}
+  }
+  var lang = loadLang();
+
+  function t(key, vars) {
+    var pack = I18N[lang] || I18N.es;
+    var s = pack[key];
+    if (s == null) s = I18N.es[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
+      });
+    }
+    return s;
+  }
+  function traitView(i) {
+    var src = TRAIT_I18N[i];
+    return {
+      n: src.n,
+      anti: src.anti[lang] || src.anti.es,
+      social: src.social[lang] || src.social.es,
+      antiHelp: src.antiHelp[lang] || src.antiHelp.es,
+      socialHelp: src.socialHelp[lang] || src.socialHelp.es
+    };
+  }
+  function applyStaticLang() {
+    document.documentElement.lang = lang;
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", t("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    var esBtn = document.getElementById("btn-lang-es");
+    var enBtn = document.getElementById("btn-lang-en");
+    if (esBtn) esBtn.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
+    if (enBtn) enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    var sw = document.getElementById("lang-switch");
+    if (sw) sw.setAttribute("aria-label", t("langSwitch"));
+  }
+  function setLang(next) {
+    if (next !== "es" && next !== "en") return;
+    lang = next;
+    saveLang();
+    applyStaticLang();
+    render();
+  }
+
+  var PALETTE = [
+    { color: "#1D4E89", marker: "circle" },
+    { color: "#9B1D18", marker: "cross" },
+    { color: "#1B6B45", marker: "square" },
+    { color: "#8A4B08", marker: "triangle" },
+    { color: "#5B3A8F", marker: "diamond" },
+    { color: "#0F6F7A", marker: "plus" }
+  ];
+
+  var SCORE_COLORS = ["#9B1D18","#B3321A","#C25116","#C27812","#8A7A48","#5E8A4A","#3D8A55","#2C8452","#1F7A4D","#146C3C"];
+  var STORE = "escala-personalidad-v1";
+
+  var state = { people: [], activeId: null, tab: "evaluar", openTrait: null };
+  var modalMode = null;
+  var modalTargetId = null;
+
+  function uid() {
+    return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function personById(id) {
+    for (var i = 0; i < state.people.length; i++) if (state.people[i].id === id) return state.people[i];
+    return null;
+  }
+  function active() { return personById(state.activeId); }
+  function blankScores() { return [null,null,null,null,null,null,null,null,null,null,null,null]; }
+  function ratedCount(p) {
+    var n = 0;
+    if (!p) return 0;
+    for (var i = 0; i < 12; i++) if (typeof p.scores[i] === "number") n++;
+    return n;
+  }
+  function isComplete(p) { return p && ratedCount(p) === 12; }
+  function totalOf(p) {
+    if (!isComplete(p)) return null;
+    var t = 0;
+    for (var i = 0; i < 12; i++) t += p.scores[i];
+    return t;
+  }
+  function klassOf(total) {
+    if (total == null) return null;
+    return total <= 60 ? "supresiva" : "social";
+  }
+  function klassLabel(k) {
+    if (k === "supresiva") return t("klassSup");
+    if (k === "social") return t("klassSoc");
+    return "";
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      applyData(data, false);
+    } catch (e) { /* ignore corrupt store */ }
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        version: 1,
+        people: state.people,
+        activeId: state.activeId
+      }));
+    } catch (e) { /* quota */ }
+  }
+  function applyData(data, replaceActive) {
+    if (!data || !Array.isArray(data.people)) throw new Error(t("invalidFile"));
+    var people = [];
+    for (var i = 0; i < data.people.length; i++) {
+      var src = data.people[i] || {};
+      var scores = blankScores();
+      if (Array.isArray(src.scores)) {
+        for (var j = 0; j < 12; j++) {
+          var v = src.scores[j];
+          if (v == null || v === "") scores[j] = null;
+          else {
+            v = Number(v);
+            if (v >= 1 && v <= 10 && v === Math.floor(v)) scores[j] = v;
+            else throw new Error(t("invalidScore"));
+          }
+        }
+      }
+      var pal = PALETTE[people.length % PALETTE.length];
+      var marker = src.marker;
+      var okMarker = "circle,cross,square,triangle,diamond,plus";
+      people.push({
+        id: String(src.id || uid()),
+        name: String(src.name || t("unnamed")).slice(0, 80),
+        date: typeof src.date === "string" ? src.date : "",
+        scores: scores,
+        color: typeof src.color === "string" && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(src.color) ? src.color : pal.color,
+        marker: okMarker.indexOf(marker) >= 0 ? marker : pal.marker,
+        visible: src.visible !== false
+      });
+    }
+    state.people = people;
+    var want = replaceActive ? (data.activeId || null) : (data.activeId || state.activeId);
+    state.activeId = personById(want) ? want : (people[0] ? people[0].id : null);
+  }
+
+  function nextStyle() {
+    var used = {};
+    state.people.forEach(function (p) { used[p.color + p.marker] = true; });
+    for (var i = 0; i < PALETTE.length; i++) {
+      var pal = PALETTE[i];
+      if (!used[pal.color + pal.marker]) return pal;
+    }
+    return PALETTE[state.people.length % PALETTE.length];
+  }
+
+  function addPerson(name, date) {
+    name = String(name || "").trim();
+    if (!name) return;
+    var pal = nextStyle();
+    var p = { id: uid(), name: name.slice(0, 80), date: date || "", scores: blankScores(), color: pal.color, marker: pal.marker, visible: true };
+    state.people.push(p);
+    state.activeId = p.id;
+    state.openTrait = null;
+    save(); render();
+  }
+  function renamePerson(id, name) {
+    var p = personById(id);
+    name = String(name || "").trim();
+    if (!p || !name) return;
+    p.name = name.slice(0, 80);
+    save(); render();
+  }
+  function deletePerson(id) {
+    state.people = state.people.filter(function (p) { return p.id !== id; });
+    if (state.activeId === id) state.activeId = state.people[0] ? state.people[0].id : null;
+    save(); render();
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    renderPeople();
+    renderMeta();
+    renderEmpty();
+    renderProgress();
+    renderTraits();
+    renderTotal();
+    renderVis();
+    renderChart();
+    renderPrint();
+  }
+
+  function renderPeople() {
+    var bar = document.getElementById("people-bar");
+    var html = "";
+    state.people.forEach(function (p) {
+      html += '<button type="button" class="chip' + (p.id === state.activeId ? " is-active" : "") + '" role="listitem" data-act="select" data-id="' + esc(p.id) + '">';
+      html += '<span class="dot" style="background:' + esc(p.color) + '"></span>';
+      html += '<span class="chip-name">' + esc(p.name) + "</span></button>";
+    });
+    html += '<button type="button" class="chip chip-add" data-act="add">' + t("addPersonPlus") + '</button>';
+    bar.innerHTML = html;
+  }
+
+  function renderMeta() {
+    var p = active();
+    var box = document.getElementById("person-meta");
+    var date = document.getElementById("person-date");
+    if (!p) { box.hidden = true; return; }
+    box.hidden = false;
+    if (date.value !== (p.date || "")) date.value = p.date || "";
+  }
+
+  function renderEmpty() {
+    var empty = !state.people.length;
+    document.getElementById("evaluar-empty").hidden = !empty;
+    document.getElementById("evaluar-main").hidden = empty;
+  }
+
+  function renderProgress() {
+    var p = active();
+    var n = ratedCount(p);
+    document.getElementById("progress-label").textContent = n + "/12";
+    document.getElementById("progress-bar").style.width = (n / 12 * 100) + "%";
+  }
+
+  function renderTraits() {
+    var p = active();
+    var root = document.getElementById("trait-list");
+    if (!p) { root.innerHTML = ""; return; }
+    var html = "";
+    for (var i = 0; i < TRAIT_I18N.length; i++) {
+      var tr = traitView(i);
+      var val = p.scores[i];
+      var set = typeof val === "number";
+      var open = state.openTrait === i;
+      html += '<article class="card" data-trait="' + i + '">';
+      html += '<div class="card-top">';
+      html += '<div class="badge' + (set ? " is-set" : "") + '">' + (set ? val : tr.n) + "</div>";
+      html += '<div class="lab lab-anti">' + esc(tr.anti) + "</div>";
+      html += '<div class="lab lab-social">' + esc(tr.social) + "</div>";
+      html += "</div>";
+      html += '<div class="scale" role="radiogroup" aria-label="' + esc(t("scoreAria", { n: tr.n })) + '">';
+      for (var s = 1; s <= 10; s++) {
+        var on = set && val === s;
+        var style = on ? ' style="background:' + SCORE_COLORS[s-1] + '"' : "";
+        html += '<button type="button" class="' + (on ? "is-on" : "") + '" data-act="score" data-trait="' + i + '" data-score="' + s + '" aria-pressed="' + (on ? "true" : "false") + '"' + style + ">" + s + "</button>";
+      }
+      html += "</div>";
+      html += '<div class="scale-cap"><span class="l">' + t("scaleLow") + '</span><span class="r">' + t("scaleHigh") + "</span></div>";
+      html += '<button type="button" class="explain-btn" data-act="explain" data-trait="' + i + '" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? t("hideExplain") : t("showExplain")) + "</button>";
+      if (open) {
+        html += '<div class="explain">';
+        html += "<p>" + tr.antiHelp + "</p>";
+        html += "<p>" + tr.socialHelp + "</p>";
+        html += "</div>";
+      }
+      html += "</article>";
+    }
+    root.innerHTML = html;
+  }
+
+  function renderTotal() {
+    var p = active();
+    var box = document.getElementById("total-box");
+    var scoreEl = document.getElementById("total-score");
+    var classEl = document.getElementById("total-class");
+    var noteEl = document.getElementById("total-note");
+    var kicker = document.getElementById("total-kicker");
+    box.className = "total-box";
+    if (!p) {
+      kicker.textContent = t("total");
+      scoreEl.innerHTML = "— <small>/ 120</small>";
+      classEl.textContent = t("addToStart");
+      noteEl.textContent = "";
+      box.classList.add("is-wait");
+      box.setAttribute("data-class", "incompleta");
+      box.setAttribute("data-total", "");
+      return;
+    }
+    kicker.textContent = t("totalOf", { name: p.name });
+    var n = ratedCount(p);
+    var tot = totalOf(p);
+    if (tot == null) {
+      scoreEl.innerHTML = n + " <small>" + t("of12traits") + "</small>";
+      classEl.textContent = t("finishToSee");
+      noteEl.textContent = t("totalHiddenNote");
+      box.classList.add("is-wait");
+      box.setAttribute("data-class", "incompleta");
+      box.setAttribute("data-total", "");
+      return;
+    }
+    var k = klassOf(tot);
+    scoreEl.innerHTML = tot + " <small>/ 120</small>";
+    classEl.textContent = klassLabel(k);
+    noteEl.textContent = k === "supresiva" ? t("noteSup") : t("noteSoc");
+    box.classList.add(k === "supresiva" ? "is-sup" : "is-soc");
+    box.setAttribute("data-class", k);
+    box.setAttribute("data-total", String(tot));
+  }
+
+  function renderVis() {
+    var row = document.getElementById("vis-row");
+    if (!state.people.length) { row.innerHTML = ""; return; }
+    var html = "";
+    state.people.forEach(function (p) {
+      html += '<label><input type="checkbox" data-act="vis" data-id="' + esc(p.id) + '"' + (p.visible ? " checked" : "") + ">";
+      html += '<span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + esc(p.color) + '"></span>';
+      html += esc(p.name) + "</label>";
+    });
+    row.innerHTML = html;
+  }
+
+  /* ---------- chart ---------- */
+  function wrapLabel(text, maxChars) {
+    var words = String(text).split(/\s+/);
+    var lines = [], cur = "";
+    words.forEach(function (w) {
+      var next = cur ? cur + " " + w : w;
+      if (next.length > maxChars && cur) { lines.push(cur); cur = w; }
+      else cur = next;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function markerPath(type, x, y, r) {
+    if (type === "cross") {
+      var a = r * 0.85;
+      return '<line x1="'+(x-a)+'" y1="'+(y-a)+'" x2="'+(x+a)+'" y2="'+(y+a)+'" /><line x1="'+(x+a)+'" y1="'+(y-a)+'" x2="'+(x-a)+'" y2="'+(y+a)+'" />';
+    }
+    if (type === "plus") {
+      return '<line x1="'+(x-r)+'" y1="'+y+'" x2="'+(x+r)+'" y2="'+y+'" /><line x1="'+x+'" y1="'+(y-r)+'" x2="'+x+'" y2="'+(y+r)+'" />';
+    }
+    if (type === "square") {
+      var s = r * 1.6;
+      return '<rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" />';
+    }
+    if (type === "triangle") {
+      var h = r * 1.6;
+      return '<polygon points="'+x+','+(y-h)+' '+(x+h)+','+(y+h*0.7)+' '+(x-h)+','+(y+h*0.7)+'" />';
+    }
+    if (type === "diamond") {
+      var d = r * 1.35;
+      return '<polygon points="'+x+','+(y-d)+' '+(x+d)+','+y+' '+x+','+(y+d)+' '+(x-d)+','+y+'" />';
+    }
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" />';
+  }
+
+  function yFor(score, plotTop, plotH) {
+    return plotTop + ((10 - score) / 9) * plotH;
+  }
+
+  function renderChart() {
+    var host = document.getElementById("chart");
+    var W = 1180, H = 620;
+    var mL = 44, mR = 16, mT = 118, mB = 108;
+    var plotL = mL, plotR = W - mR, plotT = mT, plotB = H - mB;
+    var plotW = plotR - plotL, plotH = plotB - plotT;
+    var colW = plotW / 12;
+    var svg = [];
+    svg.push('<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t("chartAria"))+'">');
+    svg.push('<rect width="'+W+'" height="'+H+'" fill="#FFFCF7"/>');
+
+    /* zone shading: 1–5 supresiva (below mid at 5), 5–10 social */
+    var y5 = yFor(5, plotT, plotH);
+    svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+(y5-plotT)+'" fill="#1B6B45" opacity="0.07"/>');
+    svg.push('<rect x="'+plotL+'" y="'+y5+'" width="'+plotW+'" height="'+(plotB-y5)+'" fill="#9B1D18" opacity="0.07"/>');
+
+    /* grid */
+    for (var s = 1; s <= 10; s++) {
+      var y = yFor(s, plotT, plotH);
+      var mid = s === 5;
+      svg.push('<line x1="'+plotL+'" y1="'+y+'" x2="'+plotR+'" y2="'+y+'" stroke="'+(mid ? "#5E584F" : "#D8D0C4")+'" stroke-width="'+(mid ? 1.6 : 1)+'" stroke-dasharray="'+(mid ? "5 4" : "0")+'" />');
+      svg.push('<text x="'+(plotL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" font-family="system-ui,Segoe UI,sans-serif" fill="#5E584F">'+s+'</text>');
+    }
+    for (var c = 0; c <= 12; c++) {
+      var x = plotL + c * colW;
+      svg.push('<line x1="'+x+'" y1="'+plotT+'" x2="'+x+'" y2="'+plotB+'" stroke="#E4DCD0" stroke-width="1"/>');
+    }
+    svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+plotH+'" fill="none" stroke="#C4BBAE" stroke-width="1.2"/>');
+
+    svg.push('<text x="'+(plotR-6)+'" y="'+(y5-6)+'" text-anchor="end" font-size="10" fill="#5E584F" font-family="system-ui,Segoe UI,sans-serif">'+esc(t("threshold"))+'</text>');
+
+    /* column labels + numbers */
+    for (var i = 0; i < 12; i++) {
+      var cx = plotL + (i + 0.5) * colW;
+      var tv = traitView(i);
+      var topLines = wrapLabel(tv.social, 13);
+      var botLines = wrapLabel(tv.anti, 13);
+      var ty = 22;
+      topLines.forEach(function (ln, li) {
+        svg.push('<text x="'+cx+'" y="'+(ty+li*13)+'" text-anchor="middle" font-size="11" font-weight="650" font-family="system-ui,Segoe UI,sans-serif" fill="#1B6B45">'+esc(ln)+'</text>');
+      });
+      svg.push('<text x="'+cx+'" y="'+(plotT-8)+'" text-anchor="middle" font-size="12" font-weight="800" font-family="system-ui,Segoe UI,sans-serif" fill="#1C1915">'+(i+1)+'</text>');
+      var by = plotB + 20;
+      botLines.forEach(function (ln, li) {
+        svg.push('<text x="'+cx+'" y="'+(by+li*13)+'" text-anchor="middle" font-size="11" font-weight="650" font-family="system-ui,Segoe UI,sans-serif" fill="#9B1D18">'+esc(ln)+'</text>');
+      });
+    }
+
+    /* people lines */
+    var shown = state.people.filter(function (p) { return p.visible; });
+    shown.forEach(function (p, pi) {
+      var pts = [];
+      for (var i = 0; i < 12; i++) {
+        if (typeof p.scores[i] === "number") {
+          var x = plotL + (i + 0.5) * colW + (pi - (shown.length-1)/2) * 3;
+          var y = yFor(p.scores[i], plotT, plotH);
+          pts.push({ i: i, x: x, y: y });
+        }
+      }
+      /* segments between consecutive rated traits */
+      var d = "";
+      var open = false;
+      pts.forEach(function (pt, idx) {
+        var prev = pts[idx-1];
+        if (prev && pt.i === prev.i + 1) {
+          if (!open) { d += "M "+prev.x+" "+prev.y+" "; open = true; }
+          d += "L "+pt.x+" "+pt.y+" ";
+        } else {
+          open = false;
+        }
+      });
+      if (d) {
+        svg.push('<path d="'+d+'" fill="none" stroke="'+esc(p.color)+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>');
+      }
+      pts.forEach(function (pt) {
+        var fill = (p.marker === "cross" || p.marker === "plus") ? "none" : esc(p.color);
+        var stroke = esc(p.color);
+        svg.push('<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2">'+markerPath(p.marker, pt.x, pt.y, 6)+"</g>");
+      });
+    });
+
+    /* empty state inside plot */
+    if (!shown.length) {
+      svg.push('<text x="'+(plotL+plotW/2)+'" y="'+(plotT+plotH/2)+'" text-anchor="middle" font-size="14" fill="#5E584F" font-family="system-ui,Segoe UI,sans-serif">'+esc(t("chartEmpty"))+'</text>');
+    }
+
+    /* Legend lives in the checkbox row above the chart, always visible while scrolling. */
+
+    svg.push("</svg>");
+    host.innerHTML = svg.join("");
+  }
+
+  function renderPrint() {
+    var el = document.getElementById("print-scores");
+    if (!state.people.length) { el.innerHTML = ""; return; }
+    var html = "<h2 style=\"font-family:var(--serif);font-size:1.1rem\">" + t("summary") + "</h2>";
+    state.people.forEach(function (p) {
+      var tot = totalOf(p);
+      var line = tot == null
+        ? ratedCount(p) + t("incomplete12")
+        : tot + "/120 — " + klassLabel(klassOf(tot));
+      html += "<p><strong>" + esc(p.name) + "</strong>" + (p.date ? " · " + esc(p.date) : "") + " — " + line + "</p>";
+    });
+    el.innerHTML = html;
+  }
+
+  /* ---------- modal ---------- */
+  function openModal(opts) {
+    modalMode = opts.mode;
+    modalTargetId = opts.id || null;
+    document.getElementById("modal-title").textContent = opts.title;
+    document.getElementById("modal-text").textContent = opts.text || "";
+    document.getElementById("modal-text").hidden = !opts.text;
+    var fields = document.getElementById("modal-fields");
+    fields.innerHTML = opts.fields || "";
+    var ok = document.getElementById("modal-ok");
+    ok.textContent = opts.okLabel || t("save");
+    ok.className = "btn " + (opts.danger ? "btn-danger" : "btn-primary");
+    document.getElementById("modal").hidden = false;
+    var first = fields.querySelector("input");
+    if (first) setTimeout(function () { first.focus(); }, 30);
+    else ok.focus();
+  }
+  function closeModal() {
+    document.getElementById("modal").hidden = true;
+    modalMode = null;
+    modalTargetId = null;
+  }
+
+  function promptAdd() {
+    openModal({
+      mode: "add",
+      title: t("addPerson"),
+      fields: '<label for="f-name">' + t("nameLabel") + '</label><input id="f-name" type="text" maxlength="80" required autocomplete="name" placeholder="' + esc(t("namePlaceholder")) + '">' +
+              '<label for="f-date">' + t("dateOptional") + '</label><input id="f-date" type="date">'
+    });
+  }
+  function promptRename() {
+    var p = active();
+    if (!p) return;
+    openModal({
+      mode: "rename",
+      id: p.id,
+      title: t("rename"),
+      fields: '<label for="f-name">' + t("nameLabel") + '</label><input id="f-name" type="text" maxlength="80" required value="'+esc(p.name)+'">'
+    });
+  }
+  function promptDelete() {
+    var p = active();
+    if (!p) return;
+    openModal({
+      mode: "delete",
+      id: p.id,
+      title: t("deletePerson"),
+      text: t("deleteConfirm", { name: p.name }),
+      fields: "",
+      okLabel: t("delete"),
+      danger: true
+    });
+  }
+
+  /* ---------- events ---------- */
+  document.getElementById("people-bar").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "add") promptAdd();
+    else if (act === "select") {
+      state.activeId = btn.getAttribute("data-id");
+      state.openTrait = null;
+      save(); render();
+    }
+  });
+  document.getElementById("btn-add-empty").addEventListener("click", promptAdd);
+  document.getElementById("btn-rename").addEventListener("click", promptRename);
+  document.getElementById("btn-delete").addEventListener("click", promptDelete);
+  document.getElementById("person-date").addEventListener("change", function () {
+    var p = active();
+    if (!p) return;
+    p.date = this.value;
+    save(); renderPrint();
+  });
+
+  document.getElementById("trait-list").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var i = Number(btn.getAttribute("data-trait"));
+    var p = active();
+    if (!p || isNaN(i)) return;
+    if (act === "score") {
+      var s = Number(btn.getAttribute("data-score"));
+      if (p.scores[i] === s) p.scores[i] = null; /* tap again to unset */
+      else p.scores[i] = s;
+      save(); render();
+    } else if (act === "explain") {
+      state.openTrait = state.openTrait === i ? null : i;
+      render();
+    }
+  });
+
+  document.getElementById("vis-row").addEventListener("change", function (e) {
+    var inp = e.target.closest("input[data-act=vis]");
+    if (!inp) return;
+    var p = personById(inp.getAttribute("data-id"));
+    if (!p) return;
+    p.visible = inp.checked;
+    save(); renderChart(); renderPrint();
+  });
+
+  document.getElementById("tab-evaluar").addEventListener("click", function () { setTab("evaluar"); });
+  document.getElementById("tab-grafico").addEventListener("click", function () { setTab("grafico"); });
+  function setTab(tab) {
+    state.tab = tab;
+    var ev = tab === "evaluar";
+    document.getElementById("tab-evaluar").setAttribute("aria-selected", ev ? "true" : "false");
+    document.getElementById("tab-grafico").setAttribute("aria-selected", ev ? "false" : "true");
+    document.getElementById("panel-evaluar").hidden = !ev;
+    document.getElementById("panel-summary").hidden = ev;
+    document.getElementById("panel-chart").hidden = ev;
+  }
+
+  document.getElementById("modal-cancel").addEventListener("click", closeModal);
+  document.getElementById("modal").addEventListener("click", function (e) {
+    if (e.target.id === "modal") closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !document.getElementById("modal").hidden) closeModal();
+  });
+  document.getElementById("modal-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (modalMode === "add") {
+      var name = document.getElementById("f-name").value;
+      var date = document.getElementById("f-date").value;
+      closeModal();
+      addPerson(name, date);
+    } else if (modalMode === "rename") {
+      var n = document.getElementById("f-name").value;
+      var id = modalTargetId;
+      closeModal();
+      renamePerson(id, n);
+    } else if (modalMode === "delete") {
+      var did = modalTargetId;
+      closeModal();
+      deletePerson(did);
+    } else if (modalMode === "import") {
+      closeModal();
+      if (pendingImport) {
+        try { applyData(pendingImport, true); save(); render(); }
+        catch (err) { alert(t("importFailed") + err.message); }
+        pendingImport = null;
+      }
+    }
+  });
+
+  var pendingImport = null;
+
+  document.getElementById("btn-export").addEventListener("click", function () {
+    var payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      people: state.people,
+      activeId: state.activeId
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    var d = new Date();
+    var stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sp-social-id-" + stamp + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  document.getElementById("btn-import").addEventListener("click", function () {
+    document.getElementById("file-import").click();
+  });
+  document.getElementById("file-import").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data;
+      try {
+        data = JSON.parse(String(reader.result));
+        /* Dry-run on a copy of state so a bad file cannot clobber the current evaluation. */
+        var snapshot = { people: state.people, activeId: state.activeId };
+        applyData(data, true);
+        state.people = snapshot.people;
+        state.activeId = snapshot.activeId;
+        pendingImport = data;
+      } catch (err) {
+        alert(t("readFailed") + err.message);
+        pendingImport = null;
+        return;
+      }
+      var n = (data.people || []).length;
+      openModal({
+        mode: "import",
+        title: t("importTitle"),
+        text: t("importConfirm", { old: state.people.length, n: n }),
+        fields: "",
+        okLabel: t("import")
+      });
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+
+  document.getElementById("btn-lang-es").addEventListener("click", function () { setLang("es"); });
+  document.getElementById("btn-lang-en").addEventListener("click", function () { setLang("en"); });
+
+  /* ---------- init ---------- */
+  load();
+  applyStaticLang();
+  render();
+
+  if (location.protocol !== "file:" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  }
+
+  /* Expose a tiny test hook (no network, local only) */
+  window.__escala = {
+    getState: function () { return JSON.parse(JSON.stringify({ people: state.people, activeId: state.activeId, tab: state.tab })); },
+    setTab: setTab,
+    addPerson: addPerson,
+    setScores: function (id, scores) {
+      var p = personById(id);
+      if (!p) return;
+      p.scores = scores.slice();
+      save(); render();
+    },
+    totalOf: totalOf,
+    klassOf: klassOf,
+    applyData: function (data) { applyData(data, true); save(); render(); },
+    exportJSON: function () { return { version: 1, people: state.people, activeId: state.activeId }; },
+    setLang: setLang,
+    getLang: function () { return lang; },
+    t: t
+  };
+})();
+</script>
+</body>
+</html>
