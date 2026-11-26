@@ -44,15 +44,25 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
+    html {
+      scroll-padding-bottom: calc(24px + var(--safe-b));
+    }
     body {
       font-family: var(--font);
       color: var(--ink);
       background: var(--paper);
       line-height: 1.45;
       min-height: 100dvh;
-      padding: calc(12px + var(--safe-t)) 16px calc(24px + var(--safe-b));
+      min-height: 100svh;
+      padding: calc(12px + var(--safe-t)) 16px calc(32px + var(--safe-b));
       padding-left: max(16px, var(--safe-l));
       padding-right: max(16px, var(--safe-r));
+    }
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      body {
+        padding-top: calc(16px + var(--safe-t));
+        padding-bottom: calc(40px + var(--safe-b));
+      }
     }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
@@ -319,15 +329,31 @@
     .chart-axis.anti { color: var(--sup); padding-top: 8px; }
 
     .chart-scroll {
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pinch-zoom;
+      overscroll-behavior-x: contain;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 8px 8px 4px;
+      padding: 8px 8px 8px;
+      max-width: 100%;
     }
     .chart-scroll svg { display: block; min-width: 980px; width: 100%; height: auto; }
     .chart-hint { margin: 8px 0 0; color: var(--muted); font-size: .8rem; }
+    #panel-chart {
+      position: static;
+      padding-bottom: calc(16px + var(--safe-b));
+    }
+    #panel-summary,
+    .total-box {
+      position: static;
+    }
+    #panel-evaluar {
+      padding-bottom: calc(8px + var(--safe-b));
+    }
 
     footer.credit {
       margin-top: 28px;
@@ -386,8 +412,8 @@
         overflow-y: auto;
         padding-right: 6px;
       }
-      #panel-summary { grid-area: summary; position: sticky; top: 12px; }
-      #panel-chart { grid-area: chart; }
+      #panel-summary { grid-area: summary; position: static; }
+      #panel-chart { grid-area: chart; position: static; }
       .panel[hidden] { display: block !important; }
       .chart-scroll svg { min-width: 0; }
       .chart-hint { display: none; }
