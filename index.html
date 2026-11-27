@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Escala para evaluar 12 características de la personalidad social y supresiva.">
+  <meta name="description" content="Escala para evaluar 12 características de la personalidad social y antisocial.">
   <meta name="theme-color" content="#F4EFE6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -333,6 +333,16 @@
     }
     .explain { margin: 0; padding: 0 0 4px; color: var(--muted); font-size: .9rem; }
     .explain p { margin: 8px 0 0; }
+    .explain .letter-note {
+      font-size: .82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 8px 0 10px;
+    }
+    .total-box.is-anti { background: var(--sup-bg); border-color: #e4b8b4; }
+    .total-box.is-anti .klass, .total-box.is-anti .score { color: var(--sup); }
+    .klass-pill.is-anti { background: var(--sup-bg); color: var(--sup); }
+
     .explain b { color: var(--ink); font-weight: 700; }
 
     .empty {
@@ -531,7 +541,7 @@
             <button type="button" id="btn-lang-en" aria-pressed="false">EN</button>
           </div>
         </div>
-        <p data-i18n="subtitle">Califica 12 características del 1 (supresiva) al 10 (social). El total y la clasificación aparecen al completar las 12.</p>
+        <p data-i18n="subtitle">Califica 12 características del 1 (antisocial) al 10 (social). El total y la clasificación aparecen al completar las 12.</p>
       </div>
       <div class="tools no-print">
         <button type="button" class="btn" id="btn-export" data-i18n="export">Exportar</button>
@@ -573,7 +583,7 @@
             <strong id="progress-label">0/12</strong>
           </div>
           <div class="track" aria-hidden="true"><span id="progress-bar"></span></div>
-          <p class="hint" data-i18n="hint">1 es claramente una característica supresiva; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.</p>
+          <p class="hint" data-i18n="hint">1 es claramente una característica antisocial; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.</p>
           <div id="trait-list"></div>
         </div>
       </section>
@@ -658,8 +668,8 @@
   var LANG_STORE = "sp-social-id-lang";
   var I18N = {
     es: {
-      metaDesc: "Escala para evaluar 12 características de la personalidad social y supresiva.",
-      subtitle: "Califica 12 características del 1 (supresiva) al 10 (social). El total y la clasificación aparecen al completar las 12.",
+      metaDesc: "Escala para evaluar 12 características de la personalidad social y antisocial.",
+      subtitle: "Califica 12 características del 1 (antisocial) al 10 (social). El total y la clasificación aparecen al completar las 12.",
       export: "Exportar",
       import: "Importar",
       print: "Imprimir / PDF",
@@ -674,7 +684,7 @@
       addPerson: "Añadir persona",
       addPersonPlus: "+ Añadir persona",
       progress: "Progreso",
-      hint: "1 es claramente una característica supresiva; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.",
+      hint: "1 es claramente una característica antisocial; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.",
       totalActive: "Total de la persona activa",
       complete12: "Completa las 12 características",
       axisSocial: "Personalidad Social",
@@ -683,13 +693,13 @@
       footer: "Basado en la Carta de Política de la HCO del 27 de septiembre de 1966, La personalidad antisocial — L. Ron Hubbard.",
       cancel: "Cancelar",
       save: "Guardar",
-      klassSup: "Personalidad Supresiva",
+      klassSup: "Personalidad Antisocial",
       klassSoc: "Personalidad Social",
       invalidFile: "Archivo no válido",
       invalidScore: "Puntuación no válida",
       unnamed: "Sin nombre",
       scoreAria: "Puntuación de la característica {n}",
-      scaleLow: "1 · supresiva",
+      scaleLow: "1 · antisocial",
       scaleHigh: "social · 10",
       hideExplain: "▾ Ocultar explicación",
       showExplain: "▸ Qué significa",
@@ -699,7 +709,7 @@
       of12traits: "/ 12 características",
       finishToSee: "Completa las 12 para ver el total y la clasificación",
       totalHiddenNote: "El total (máximo 120) y la clasificación no se muestran hasta que las 12 tengan una puntuación.",
-      noteSup: "60 puntos o menos se clasifica como personalidad supresiva.",
+      noteSup: "60 puntos o menos se clasifica como personalidad antisocial.",
       noteSoc: "Más de 60 puntos se clasifica como personalidad social.",
       chartAria: "Gráfico de las 12 características, escala del 1 al 10",
       threshold: "umbral 5 · 60 pts",
@@ -715,6 +725,7 @@
       importTitle: "Importar datos",
       importConfirm: "Esto reemplazará las {old} persona(s) guardadas en este aparato por las {n} del archivo. ¿Continuar?",
       langSwitch: "Idioma",
+      letterSourceNote: "Texto original de la carta de política (español)",
       archive: "Archivar",
       archivedN: "Archivados ({n})",
       archivedTitle: "Archivados",
@@ -726,8 +737,8 @@
       incomplete: "Incompleta"
     },
     en: {
-      metaDesc: "A scale for rating 12 characteristics of the social and suppressive personality.",
-      subtitle: "Rate 12 characteristics from 1 (suppressive) to 10 (social). The total and the classification appear once all 12 are complete.",
+      metaDesc: "A scale for rating 12 characteristics of the social and antisocial personality.",
+      subtitle: "Rate 12 characteristics from 1 (antisocial) to 10 (social). The total and the classification appear once all 12 are complete.",
       export: "Export",
       import: "Import",
       print: "Print / PDF",
@@ -742,7 +753,7 @@
       addPerson: "Add person",
       addPersonPlus: "+ Add person",
       progress: "Progress",
-      hint: "1 is clearly a suppressive characteristic; 10 is clearly social. The numbers in between are a gradual scale. Tap a characteristic to read a short explanation.",
+      hint: "1 is clearly an antisocial characteristic; 10 is clearly social. The numbers in between are a gradual scale. Tap a characteristic to read a short explanation.",
       totalActive: "Total for the active person",
       complete12: "Complete all 12 characteristics",
       axisSocial: "Social Personality",
@@ -751,13 +762,13 @@
       footer: "Based on HCO Policy Letter of 27 September 1966, The Antisocial Personality — L. Ron Hubbard.",
       cancel: "Cancel",
       save: "Save",
-      klassSup: "Suppressive Personality",
+      klassSup: "Antisocial Personality",
       klassSoc: "Social Personality",
       invalidFile: "Invalid file",
       invalidScore: "Invalid score",
       unnamed: "Unnamed",
       scoreAria: "Score for characteristic {n}",
-      scaleLow: "1 · suppressive",
+      scaleLow: "1 · antisocial",
       scaleHigh: "social · 10",
       hideExplain: "▾ Hide explanation",
       showExplain: "▸ What this means",
@@ -767,7 +778,7 @@
       of12traits: "/ 12 characteristics",
       finishToSee: "Complete all 12 to see the total and the classification",
       totalHiddenNote: "The total (maximum 120) and the classification are not shown until all 12 have a score.",
-      noteSup: "60 points or fewer is classified as a suppressive personality.",
+      noteSup: "60 points or fewer is classified as an antisocial personality.",
       noteSoc: "More than 60 points is classified as a social personality.",
       chartAria: "Chart of the 12 characteristics, scale from 1 to 10",
       threshold: "threshold 5 · 60 pts",
@@ -783,6 +794,7 @@
       importTitle: "Import data",
       importConfirm: "This will replace the {old} person(s) saved on this device with the {n} in the file. Continue?",
       langSwitch: "Language",
+      letterSourceNote: "Original text from the policy letter (Spanish)",
       archive: "Archive",
       archivedN: "Archived ({n})",
       archivedTitle: "Archived",
@@ -800,144 +812,144 @@
       anti: { es: "Generalidades, todo el mundo", en: "Generalities, everybody" },
       social: { es: "Concretamente, específico", en: "Specific, concrete" },
       antiHelp: {
-        es: "En el polo supresivo, habla en términos vagos —«dicen», «todo el mundo»— sin señalar una fuente concreta.",
-        en: "On the suppressive pole, the person speaks in vague terms —“they say,” “everybody”— without pointing to a concrete source."
+        es: "Habla sólo en términos muy generales. “Dicen…”, “Todo el mundo piensa…”, “Todos saben…” y expresiones así son de uso continuo, especialmente al difundir un rumor. Cuando se le pregunta: “¿Quién es todo el mundo…?”, por lo general resulta que es una sola fuente, y que a partir de esa fuente la Persona Antisocial ha inventado lo que quiere hacer creer que es la opinión de toda la sociedad.\n\nEsto le parece natural, pues para ella toda la sociedad es una gran generalidad hostil, concretamente contra el Antisocial.",
+        en: "Habla sólo en términos muy generales. “Dicen…”, “Todo el mundo piensa…”, “Todos saben…” y expresiones así son de uso continuo, especialmente al difundir un rumor. Cuando se le pregunta: “¿Quién es todo el mundo…?”, por lo general resulta que es una sola fuente, y que a partir de esa fuente la Persona Antisocial ha inventado lo que quiere hacer creer que es la opinión de toda la sociedad.\n\nEsto le parece natural, pues para ella toda la sociedad es una gran generalidad hostil, concretamente contra el Antisocial."
       },
       socialHelp: {
-        es: "En el polo social, es concreto al relatar un hecho y nombra a la persona, el medio o la fuente cuando puede.",
-        en: "On the social pole, the person is concrete when recounting a fact and names the person, the outlet, or the source when possible."
+        es: "La Personalidad Social es concreta cuando relata circunstancias. “Pepe Pérez dijo…”, “El periódico La Estrella informó…”, y proporciona las fuentes de la información cuando es importante o posible.\n\nPuede usar la generalidad “ellos” o “la gente”, pero raras veces en relación con la atribución de declaraciones u opiniones de carácter alarmante.",
+        en: "La Personalidad Social es concreta cuando relata circunstancias. “Pepe Pérez dijo…”, “El periódico La Estrella informó…”, y proporciona las fuentes de la información cuando es importante o posible.\n\nPuede usar la generalidad “ellos” o “la gente”, pero raras veces en relación con la atribución de declaraciones u opiniones de carácter alarmante."
       }
     },
     { n: 2,
       anti: { es: "Malas noticias", en: "Bad news" },
       social: { es: "Buenas noticias", en: "Good news" },
       antiHelp: {
-        es: "En el polo supresivo, se ocupa sobre todo de críticas, malas noticias e invalidación, y casi nunca transmite algo elogioso.",
-        en: "On the suppressive pole, the person deals mainly in criticism, bad news, and invalidation, and almost never passes along anything complimentary."
+        es: "Una persona así trafica principalmente con malas noticias, observaciones críticas u hostiles, invalidación y supresión general.\n\nAntes se describía como “chismoso”, o “pájaro de mal agüero” o “cizañero”.\n\nEs destacable que una persona así nunca transmite buenas noticias u observaciones elogiosas.",
+        en: "Una persona así trafica principalmente con malas noticias, observaciones críticas u hostiles, invalidación y supresión general.\n\nAntes se describía como “chismoso”, o “pájaro de mal agüero” o “cizañero”.\n\nEs destacable que una persona así nunca transmite buenas noticias u observaciones elogiosas."
       },
       socialHelp: {
-        es: "En el polo social, prefiere pasar buenas noticias y tiende a tranquilizar antes que a criticar.",
-        en: "On the social pole, the person prefers to pass along good news and tends to soothe rather than to criticize."
+        es: "La Personalidad Social está ansiosa por transmitir buenas noticias, y se muestra poco dispuesta a transmitir las malas.\n\nEs posible que ni siquiera se moleste en transmitir alguna crítica cuando no tiene importancia.\n\nEstá más interesada en hacer que el otro sienta que los demás le tienen simpatía o aprecio más que antipatía y tiende más a errar tranquilizando que criticando.",
+        en: "La Personalidad Social está ansiosa por transmitir buenas noticias, y se muestra poco dispuesta a transmitir las malas.\n\nEs posible que ni siquiera se moleste en transmitir alguna crítica cuando no tiene importancia.\n\nEstá más interesada en hacer que el otro sienta que los demás le tienen simpatía o aprecio más que antipatía y tiende más a errar tranquilizando que criticando."
       }
     },
     { n: 3,
       anti: { es: "Altera la comunicación", en: "Alters communication" },
       social: { es: "Comunicación tal cual", en: "Communication as is" },
       antiHelp: {
-        es: "En el polo supresivo, cambia los mensajes para empeorarlos y retiene o inventa malas noticias.",
-        en: "On the suppressive pole, the person changes messages to make them worse and withholds or invents bad news."
+        es: "La Personalidad Antisocial, cuando transmite un mensaje o una noticia, altera la comunicación para empeorarla. Detiene las buenas noticias y sólo transmite las malas, que a menudo adorna.\n\nUna persona así, también finge que está pasando “malas noticias” que en realidad son inventadas.",
+        en: "La Personalidad Antisocial, cuando transmite un mensaje o una noticia, altera la comunicación para empeorarla. Detiene las buenas noticias y sólo transmite las malas, que a menudo adorna.\n\nUna persona así, también finge que está pasando “malas noticias” que en realidad son inventadas."
       },
       socialHelp: {
-        es: "En el polo social, transmite la comunicación con poca alteración y, si omite algo, suele ser lo ofensivo.",
-        en: "On the social pole, the person passes on communication with little alteration and, if something is omitted, it is usually what is offensive."
+        es: "Una Personalidad Social transmite la comunicación sin mucha alteración y, de omitir algo, tiende a omitir asuntos ofensivos.\n\nNo le gusta herir los sentimientos de los demás. A veces yerra al retener malas noticias u órdenes que parecen críticas o crueles.",
+        en: "Una Personalidad Social transmite la comunicación sin mucha alteración y, de omitir algo, tiende a omitir asuntos ofensivos.\n\nNo le gusta herir los sentimientos de los demás. A veces yerra al retener malas noticias u órdenes que parecen críticas o crueles."
       }
     },
     { n: 4,
       anti: { es: "No responde al tratamiento", en: "Does not respond to treatment" },
       social: { es: "Responde al tratamiento", en: "Responds to treatment" },
       antiHelp: {
-        es: "En el polo supresivo, no mejora con tratamiento, reforma ni psicoterapia.",
-        en: "On the suppressive pole, the person does not improve with treatment, reform, or psychotherapy."
+        es: "Una característica de la Personalidad Antisocial, y una de las cosas lamentables acerca de ella, es que no responde al tratamiento ni a la reforma ni a la psicoterapia.",
+        en: "Una característica de la Personalidad Antisocial, y una de las cosas lamentables acerca de ella, es que no responde al tratamiento ni a la reforma ni a la psicoterapia."
       },
       socialHelp: {
-        es: "En el polo social, responde bien al tratamiento y puede cambiar de conducta cuando se le señala.",
-        en: "On the social pole, the person responds well to treatment and can change behavior when it is pointed out."
+        es: "El tratamiento, la reforma y la psicoterapia (en particular de naturaleza leve) funcionan muy bien en la Personalidad Social.\n\nAunque las Personas Antisociales a veces prometen reformarse, no lo hacen. Sólo la Personalidad Social puede cambiar o mejorar con facilidad.\n\nA menudo, es suficiente indicarle a una Personalidad Social una conducta indeseada para que la mejore por completo.\n\nNo son necesarios los códigos penales ni el castigo violento para regular a las Personalidades Sociales.",
+        en: "El tratamiento, la reforma y la psicoterapia (en particular de naturaleza leve) funcionan muy bien en la Personalidad Social.\n\nAunque las Personas Antisociales a veces prometen reformarse, no lo hacen. Sólo la Personalidad Social puede cambiar o mejorar con facilidad.\n\nA menudo, es suficiente indicarle a una Personalidad Social una conducta indeseada para que la mejore por completo.\n\nNo son necesarios los códigos penales ni el castigo violento para regular a las Personalidades Sociales."
       }
     },
     { n: 5,
       anti: { es: "Amigos/socios enfermos", en: "Sick friends/associates" },
       social: { es: "Amigos saludables", en: "Healthy friends" },
       antiHelp: {
-        es: "En el polo supresivo, quienes le rodean suelen estar enfermos, acobardados o fracasando, y no se estabilizan a su lado.",
-        en: "On the suppressive pole, those around the person tend to be ill, cowed, or failing, and do not stabilize beside the person."
+        es: "Cerca de una personalidad así, vemos a compañeros o amigos acobardados o enfermos que, aun cuando no se vuelvan realmente locos, se conducen en la vida de manera incapaz, fracasando, sin triunfar.\n\nEsta gente le causa dificultades a los demás.\n\nAl tratar o educar a los compañeros íntimos de la Personalidad Antisocial, estos no tienen ninguna estabilidad en las ganancias, sino que recaen con rapidez o pierden las ventajas de su conocimiento, estando bajo la influencia supresiva de la otra persona.\n\nAl tratar físicamente a estos compañeros, generalmente no se recuperan en el tiempo esperado, sino que empeoran y sus convalecencias son deficientes.\n\nEs bastante inútil tratar, ayudar o entrenar a personas así mientras permanezcan bajo la influencia de la conexión antisocial.\n\nLa gran mayoría de dementes están dementes debido a estas conexiones antisociales y no se recuperan fácilmente por la misma razón.\n\nInjustamente, muy pocas veces vemos realmente a la Personalidad Antisocial en un hospital psiquiátrico. Sólo sus “amigos” y su familia están ahí.",
+        en: "Cerca de una personalidad así, vemos a compañeros o amigos acobardados o enfermos que, aun cuando no se vuelvan realmente locos, se conducen en la vida de manera incapaz, fracasando, sin triunfar.\n\nEsta gente le causa dificultades a los demás.\n\nAl tratar o educar a los compañeros íntimos de la Personalidad Antisocial, estos no tienen ninguna estabilidad en las ganancias, sino que recaen con rapidez o pierden las ventajas de su conocimiento, estando bajo la influencia supresiva de la otra persona.\n\nAl tratar físicamente a estos compañeros, generalmente no se recuperan en el tiempo esperado, sino que empeoran y sus convalecencias son deficientes.\n\nEs bastante inútil tratar, ayudar o entrenar a personas así mientras permanezcan bajo la influencia de la conexión antisocial.\n\nLa gran mayoría de dementes están dementes debido a estas conexiones antisociales y no se recuperan fácilmente por la misma razón.\n\nInjustamente, muy pocas veces vemos realmente a la Personalidad Antisocial en un hospital psiquiátrico. Sólo sus “amigos” y su familia están ahí."
       },
       socialHelp: {
-        es: "En el polo social, sus amigos y compañeros tienden a estar bien, y su presencia suele ir acompañada de mejor salud o éxito.",
-        en: "On the social pole, friends and associates tend to be well, and the person's presence is often accompanied by better health or success."
+        es: "Los amigos y compañeros de una Personalidad Social tienden a estar bien, a ser felices y a tener buen estado de ánimo.\n\nUna Personalidad Social verdadera muy a menudo produce una mejoría de salud o éxito con su sola presencia en el área.\n\nPor lo menos, no reduce los niveles existentes de salud o estado de ánimo de sus compañeros.\n\nCuando se pone enferma, la Personalidad Social se cura o se recupera de la forma esperada y responde al tratamiento con buenos resultados.",
+        en: "Los amigos y compañeros de una Personalidad Social tienden a estar bien, a ser felices y a tener buen estado de ánimo.\n\nUna Personalidad Social verdadera muy a menudo produce una mejoría de salud o éxito con su sola presencia en el área.\n\nPor lo menos, no reduce los niveles existentes de salud o estado de ánimo de sus compañeros.\n\nCuando se pone enferma, la Personalidad Social se cura o se recupera de la forma esperada y responde al tratamiento con buenos resultados."
       }
     },
     { n: 6,
       anti: { es: "Selecciona el blanco equivocado", en: "Selects the wrong target" },
       social: { es: "Selecciona el blanco correcto", en: "Selects the right target" },
       antiHelp: {
-        es: "En el polo supresivo, culpa a un blanco equivocado en lugar de a la causa real del problema.",
-        en: "On the suppressive pole, the person blames the wrong target instead of the real cause of the problem."
+        es: "La Personalidad Antisocial elige habitualmente el blanco incorrecto.\n\nSi un neumático se pincha por conducir sobre clavos, él o ella maldice a un compañero o a algo que no es la fuente causante del problema. Si en la casa de al lado la radio está demasiado fuerte, él o ella le da una patada al gato.\n\nSi la causa obvia es A, la Personalidad Antisocial inevitablemente culpa a B o C o D.",
+        en: "La Personalidad Antisocial elige habitualmente el blanco incorrecto.\n\nSi un neumático se pincha por conducir sobre clavos, él o ella maldice a un compañero o a algo que no es la fuente causante del problema. Si en la casa de al lado la radio está demasiado fuerte, él o ella le da una patada al gato.\n\nSi la causa obvia es A, la Personalidad Antisocial inevitablemente culpa a B o C o D."
       },
       socialHelp: {
-        es: "En el polo social, identifica el objetivo correcto y se ocupa de arreglar lo que realmente está mal.",
-        en: "On the social pole, the person identifies the right objective and sets about fixing what is actually wrong."
+        es: "La Personalidad Social tiende a seleccionar los objetivos correctos para su corrección.\n\nArregla el neumático que está desinflado, en vez de golpear el parabrisas.\n\nPor lo tanto, en las artes mecánicas puede reparar cosas y hacer que funcionen.",
+        en: "La Personalidad Social tiende a seleccionar los objetivos correctos para su corrección.\n\nArregla el neumático que está desinflado, en vez de golpear el parabrisas.\n\nPor lo tanto, en las artes mecánicas puede reparar cosas y hacer que funcionen."
       }
     },
     { n: 7,
       anti: { es: "No concluye ciclos de acción", en: "Does not complete cycles of action" },
       social: { es: "Termina ciclos de acción", en: "Completes cycles of action" },
       antiHelp: {
-        es: "En el polo supresivo, no termina lo que empieza y queda rodeado de proyectos incompletos.",
-        en: "On the suppressive pole, the person does not finish what is started and ends up surrounded by incomplete projects."
+        es: "El Antisocial no puede terminar un ciclo-de-acción.\n\nLas personas así acaban rodeadas de proyectos incompletos.",
+        en: "El Antisocial no puede terminar un ciclo-de-acción.\n\nLas personas así acaban rodeadas de proyectos incompletos."
       },
       socialHelp: {
-        es: "En el polo social, por lo general termina los ciclos de acción que comienza, cuando es posible.",
-        en: "On the social pole, the person generally finishes the cycles of action that are begun, when possible."
+        es: "En general, la Personalidad Social termina los ciclos-de-acción una vez comenzados, siempre que sea posible.",
+        en: "En general, la Personalidad Social termina los ciclos-de-acción una vez comenzados, siempre que sea posible."
       }
     },
     { n: 8,
       anti: { es: "Confiesa sin responsabilidad", en: "Confesses without responsibility" },
       social: { es: "Confiesa con responsabilidad", en: "Confesses with responsibility" },
       antiHelp: {
-        es: "En el polo supresivo, puede admitir hechos graves sin sentir responsabilidad, remordimiento ni vergüenza.",
-        en: "On the suppressive pole, the person can admit serious facts without feeling responsibility, remorse, or shame."
+        es: "Muchas Personas Antisociales confiesan abiertamente los crímenes más alarmantes cuando se les obliga a hacerlo, pero no tienen el más mínimo sentido de responsabilidad acerca de estos.\n\nSus acciones tienen poco o nada que ver con su propia voluntad. Las cosas “simplemente sucedieron”.\n\nNo tienen sentido alguno de la causa correcta y en especial, no pueden experimentar, por lo tanto, ninguna sensación de remordimiento o vergüenza.",
+        en: "Muchas Personas Antisociales confiesan abiertamente los crímenes más alarmantes cuando se les obliga a hacerlo, pero no tienen el más mínimo sentido de responsabilidad acerca de estos.\n\nSus acciones tienen poco o nada que ver con su propia voluntad. Las cosas “simplemente sucedieron”.\n\nNo tienen sentido alguno de la causa correcta y en especial, no pueden experimentar, por lo tanto, ninguna sensación de remordimiento o vergüenza."
       },
       socialHelp: {
-        es: "En el polo social, se responsabiliza de sus errores y siente vergüenza por sus faltas.",
-        en: "On the social pole, the person takes responsibility for mistakes and feels shame for wrongdoing."
+        es: "La Personalidad Social se avergüenza de sus fechorías y está poco dispuesta a confesarlas. Se responsabiliza de sus errores.",
+        en: "La Personalidad Social se avergüenza de sus fechorías y está poco dispuesta a confesarlas. Se responsabiliza de sus errores."
       }
     },
     { n: 9,
       anti: { es: "Apoya grupos destructivos", en: "Supports destructive groups" },
       social: { es: "Apoya grupos de mejoramiento", en: "Supports improvement groups" },
       antiHelp: {
-        es: "En el polo supresivo, apoya a grupos destructivos y ataca a los grupos constructivos o de mejoramiento.",
-        en: "On the suppressive pole, the person supports destructive groups and attacks constructive or improvement groups."
+        es: "La Personalidad Antisocial sólo apoya a grupos destructivos, y muestra enojo violento y ataca a cualquier grupo constructivo o de mejoramiento.",
+        en: "La Personalidad Antisocial sólo apoya a grupos destructivos, y muestra enojo violento y ataca a cualquier grupo constructivo o de mejoramiento."
       },
       socialHelp: {
-        es: "En el polo social, apoya a los grupos constructivos y se opone a los destructivos.",
-        en: "On the social pole, the person supports constructive groups and opposes destructive ones."
+        es: "La Personalidad Social apoya a los grupos constructivos y tiende a oponerse a los grupos destructivos o a protestar contra ellos.",
+        en: "La Personalidad Social apoya a los grupos constructivos y tiende a oponerse a los grupos destructivos o a protestar contra ellos."
       }
     },
     { n: 10,
       anti: { es: "Apoya acciones destructivas", en: "Supports destructive actions" },
       social: { es: "Apoya acciones constructivas", en: "Supports constructive actions" },
       antiHelp: {
-        es: "En el polo supresivo, aprueba las acciones destructivas y lucha contra las constructivas o de ayuda.",
-        en: "On the suppressive pole, the person approves of destructive actions and fights constructive or helpful ones."
+        es: "Este tipo de personalidad sólo aprueba acciones destructivas y lucha contra las acciones o actividades constructivas o de ayuda.\n\nA menudo se encuentra que el artista, en especial, es un imán para individuos con personalidades antisociales, que ven en su arte algo que tiene que destruirse, y encubiertamente, “como un amigo”, proceden a intentarlo.",
+        en: "Este tipo de personalidad sólo aprueba acciones destructivas y lucha contra las acciones o actividades constructivas o de ayuda.\n\nA menudo se encuentra que el artista, en especial, es un imán para individuos con personalidades antisociales, que ven en su arte algo que tiene que destruirse, y encubiertamente, “como un amigo”, proceden a intentarlo."
       },
       socialHelp: {
-        es: "En el polo social, protesta contra las acciones destructivas y apoya las de construcción o ayuda.",
-        en: "On the social pole, the person protests destructive actions and supports construction or help."
+        es: "La Personalidad Social protesta contra las acciones destructivas. Apoya las acciones constructivas o de ayuda.",
+        en: "La Personalidad Social protesta contra las acciones destructivas. Apoya las acciones constructivas o de ayuda."
       }
     },
     { n: 11,
       anti: { es: "Apoya actividades que destruyen", en: "Supports activities that destroy" },
       social: { es: "Apoya actividades constructivas", en: "Supports constructive activities" },
       antiHelp: {
-        es: "En el polo supresivo, colabora en actividades que destruyen presentándolas como si fueran de ayuda.",
-        en: "On the suppressive pole, the person collaborates in activities that destroy while presenting them as if they were help."
+        es: "Ayudar a los demás es una actividad que casi enloquece a la Personalidad Antisocial. Sin embargo, colabora estrechamente en actividades que destruyen en nombre de la ayuda.",
+        en: "Ayudar a los demás es una actividad que casi enloquece a la Personalidad Antisocial. Sin embargo, colabora estrechamente en actividades que destruyen en nombre de la ayuda."
       },
       socialHelp: {
-        es: "En el polo social, ayuda a los demás y se opone a lo que les hace daño.",
-        en: "On the social pole, the person helps others and opposes what harms them."
+        es: "La Personalidad Social ayuda a los demás y se opone activamente a actos que los dañen.",
+        en: "La Personalidad Social ayuda a los demás y se opone activamente a actos que los dañen."
       }
     },
     { n: 12,
       anti: { es: "No respeta la propiedad privada", en: "Does not respect private property" },
       social: { es: "Respeta la propiedad privada", en: "Respects private property" },
       antiHelp: {
-        es: "En el polo supresivo, no reconoce que alguien posea algo y trata la propiedad como si nadie la tuviera de verdad.",
-        en: "On the suppressive pole, the person does not recognize that someone owns something and treats property as if no one really had it."
+        es: "La Personalidad Antisocial tiene un sentido incorrecto de la propiedad, y piensa que la idea de que alguien posea algo es un pretexto inventado para engañar a la gente. En realidad, nada se posee nunca.",
+        en: "La Personalidad Antisocial tiene un sentido incorrecto de la propiedad, y piensa que la idea de que alguien posea algo es un pretexto inventado para engañar a la gente. En realidad, nada se posee nunca."
       },
       socialHelp: {
-        es: "En el polo social, reconoce que la propiedad pertenece a alguien e impide o desaprueba el robo o el abuso.",
-        en: "On the social pole, the person recognizes that property belongs to someone and prevents or disapproves of theft or abuse."
+        es: "Para la Personalidad Social, la propiedad pertenece a alguien, e impide o desaprueba el robo o abuso de ella.",
+        en: "Para la Personalidad Social, la propiedad pertenece a alguien, e impide o desaprueba el robo o abuso de ella."
       }
     }
   ];
@@ -1059,10 +1071,10 @@
   }
   function klassOf(total) {
     if (total == null) return null;
-    return total <= 60 ? "supresiva" : "social";
+    return total <= 60 ? "antisocial" : "social";
   }
   function klassLabel(k) {
-    if (k === "supresiva") return t("klassSup");
+    if (k === "antisocial") return t("klassSup");
     if (k === "social") return t("klassSoc");
     return "";
   }
@@ -1271,7 +1283,7 @@
       var k = klassOf(tot);
       var score = tot == null ? ratedCount(p) + "/12" : tot + "/120";
       var pill = tot == null ? t("incomplete") : klassLabel(k);
-      var pillClass = tot == null ? "is-wait" : (k === "supresiva" ? "is-sup" : "is-soc");
+      var pillClass = tot == null ? "is-wait" : (k === "antisocial" ? "is-anti" : "is-soc");
       html += '<button type="button" class="archive-item" data-act="open-archived" data-id="' + esc(p.id) + '">';
       html += '<div class="archive-item-top">';
       html += '<div><div class="archive-item-name">' + esc(p.name) + '</div>';
@@ -1315,8 +1327,8 @@
     var k = klassOf(tot);
     scoreEl.innerHTML = tot + " <small>/ 120</small>";
     classEl.textContent = klassLabel(k);
-    noteEl.textContent = k === "supresiva" ? t("noteSup") : t("noteSoc");
-    box.classList.add(k === "supresiva" ? "is-sup" : "is-soc");
+    noteEl.textContent = k === "antisocial" ? t("noteSup") : t("noteSoc");
+    box.classList.add(k === "antisocial" ? "is-anti" : "is-soc");
     box.setAttribute("data-class", k);
     box.setAttribute("data-total", String(tot));
   }
@@ -1345,8 +1357,15 @@
       html += '<button type="button" class="explain-btn" data-act="explain" data-trait="' + i + '" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? t("hideExplain") : t("showExplain")) + "</button>";
       if (open) {
         html += '<div class="explain">';
-        html += "<p>" + tr.antiHelp + "</p>";
-        html += "<p>" + tr.socialHelp + "</p>";
+        if (lang === "en") {
+          html += '<p class="letter-note">' + esc(t("letterSourceNote")) + "</p>";
+        }
+        String(tr.antiHelp || "").split(/\n\n+/).forEach(function (para) {
+          if (para) html += "<p>" + esc(para) + "</p>";
+        });
+        String(tr.socialHelp || "").split(/\n\n+/).forEach(function (para) {
+          if (para) html += "<p>" + esc(para) + "</p>";
+        });
         html += "</div>";
       }
       html += "</article>";
@@ -1471,7 +1490,7 @@
     svg.push('<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t("chartAria"))+'">');
     svg.push('<rect width="'+W+'" height="'+H+'" fill="#FFFCF7"/>');
 
-    /* zone shading: 1–5 supresiva (below mid at 5), 5–10 social */
+    /* zone shading: 1–5 antisocial (below mid at 5), 5–10 social */
     var y5 = yFor(5, plotT, plotH);
     svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+(y5-plotT)+'" fill="#1B6B45" opacity="0.07"/>');
     svg.push('<rect x="'+plotL+'" y="'+y5+'" width="'+plotW+'" height="'+(plotB-y5)+'" fill="#9B1D18" opacity="0.07"/>');
