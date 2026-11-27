@@ -541,7 +541,7 @@
             <button type="button" id="btn-lang-en" aria-pressed="false">EN</button>
           </div>
         </div>
-        <p data-i18n="subtitle">Califica 12 características del 1 (antisocial) al 10 (social). El total y la clasificación aparecen al completar las 12.</p>
+        <p data-i18n="subtitle">Califica 12 características del 1 (antisocial) al 5 (social). El total y la clasificación aparecen al completar las 12.</p>
       </div>
       <div class="tools no-print">
         <button type="button" class="btn" id="btn-export" data-i18n="export">Exportar</button>
@@ -583,7 +583,7 @@
             <strong id="progress-label">0/12</strong>
           </div>
           <div class="track" aria-hidden="true"><span id="progress-bar"></span></div>
-          <p class="hint" data-i18n="hint">1 es claramente una característica antisocial; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.</p>
+          <p class="hint" data-i18n="hint">1 es claramente una característica antisocial; 5 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.</p>
           <div id="trait-list"></div>
         </div>
       </section>
@@ -591,7 +591,7 @@
       <section class="panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-grafico" hidden>
         <div class="total-box is-wait" id="total-box" data-class="incompleta" data-total="">
           <p class="kicker" id="total-kicker" data-i18n="totalActive">Total de la persona activa</p>
-          <p class="score" id="total-score">— <small>/ 120</small></p>
+          <p class="score" id="total-score">— <small>/ 60</small></p>
           <p class="klass" id="total-class" data-i18n="complete12">Completa las 12 características</p>
           <p class="total-note" id="total-note"></p>
         </div>
@@ -603,7 +603,7 @@
           <div id="chart"></div>
         </div>
         <p class="chart-axis anti" id="axis-anti" data-i18n="axisAnti">Personalidad Antisocial</p>
-        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.</p>
+        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 3 pts equivale a un total de 36.</p>
         <div class="print-only" id="print-scores"></div>
       </section>
     </div>
@@ -630,7 +630,7 @@
         <p class="archive-detail-date" id="archive-detail-date"></p>
         <div class="total-box is-wait" id="archive-total-box" data-class="incompleta" data-total="">
           <p class="kicker" id="archive-total-kicker"></p>
-          <p class="score" id="archive-total-score">— <small>/ 120</small></p>
+          <p class="score" id="archive-total-score">— <small>/ 60</small></p>
           <p class="klass" id="archive-total-class"></p>
           <p class="total-note" id="archive-total-note"></p>
         </div>
@@ -640,7 +640,7 @@
           <div id="archive-chart"></div>
         </div>
         <p class="chart-axis anti" id="archive-axis-anti" data-i18n="axisAnti">Personalidad Antisocial</p>
-        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.</p>
+        <p class="chart-hint no-print" data-i18n="chartHint">En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 3 pts equivale a un total de 36.</p>
       </div>
     </div>
 
@@ -669,7 +669,7 @@
   var I18N = {
     es: {
       metaDesc: "Escala para evaluar 12 características de la personalidad social y antisocial.",
-      subtitle: "Califica 12 características del 1 (antisocial) al 10 (social). El total y la clasificación aparecen al completar las 12.",
+      subtitle: "Califica 12 características del 1 (antisocial) al 5 (social). El total y la clasificación aparecen al completar las 12.",
       export: "Exportar",
       import: "Importar",
       print: "Imprimir / PDF",
@@ -684,12 +684,12 @@
       addPerson: "Añadir persona",
       addPersonPlus: "+ Añadir persona",
       progress: "Progreso",
-      hint: "1 es claramente una característica antisocial; 10 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.",
+      hint: "1 es claramente una característica antisocial; 5 es claramente social. Los números intermedios son una escala gradual. Toca una característica para leer una breve explicación.",
       totalActive: "Total de la persona activa",
       complete12: "Completa las 12 características",
       axisSocial: "Personalidad Social",
       axisAnti: "Personalidad Antisocial",
-      chartHint: "En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 5 pts equivale a un total de 60.",
+      chartHint: "En un teléfono, desliza el gráfico hacia los lados para ver las 12 columnas. La línea de 3 pts equivale a un total de 36.",
       footer: "Basado en la Carta de Política de la HCO del 27 de septiembre de 1966, La personalidad antisocial — L. Ron Hubbard.",
       cancel: "Cancelar",
       save: "Guardar",
@@ -700,7 +700,7 @@
       unnamed: "Sin nombre",
       scoreAria: "Puntuación de la característica {n}",
       scaleLow: "1 · antisocial",
-      scaleHigh: "social · 10",
+      scaleHigh: "social · 5",
       hideExplain: "▾ Ocultar explicación",
       showExplain: "▸ Qué significa",
       total: "Total",
@@ -708,11 +708,11 @@
       totalOf: "Total de {name}",
       of12traits: "/ 12 características",
       finishToSee: "Completa las 12 para ver el total y la clasificación",
-      totalHiddenNote: "El total (máximo 120) y la clasificación no se muestran hasta que las 12 tengan una puntuación.",
-      noteSup: "60 puntos o menos se clasifica como personalidad antisocial.",
-      noteSoc: "Más de 60 puntos se clasifica como personalidad social.",
-      chartAria: "Gráfico de las 12 características, escala del 1 al 10",
-      threshold: "umbral 5 · 60 pts",
+      totalHiddenNote: "El total (máximo 60) y la clasificación no se muestran hasta que las 12 tengan una puntuación.",
+      noteSup: "36 puntos o menos se clasifica como personalidad antisocial.",
+      noteSoc: "37 puntos o más se clasifica como personalidad social.",
+      chartAria: "Gráfico de las 12 características, escala del 1 al 5",
+      threshold: "umbral 3 · 36 pts",
       chartEmpty: "Marca al menos una persona para verla en el gráfico.",
       summary: "Resumen",
       incomplete12: "/12 características (incompleta)",
@@ -738,7 +738,7 @@
     },
     en: {
       metaDesc: "A scale for rating 12 characteristics of the social and antisocial personality.",
-      subtitle: "Rate 12 characteristics from 1 (antisocial) to 10 (social). The total and the classification appear once all 12 are complete.",
+      subtitle: "Rate 12 characteristics from 1 (antisocial) to 5 (social). The total and the classification appear once all 12 are complete.",
       export: "Export",
       import: "Import",
       print: "Print / PDF",
@@ -753,12 +753,12 @@
       addPerson: "Add person",
       addPersonPlus: "+ Add person",
       progress: "Progress",
-      hint: "1 is clearly an antisocial characteristic; 10 is clearly social. The numbers in between are a gradual scale. Tap a characteristic to read a short explanation.",
+      hint: "1 is clearly an antisocial characteristic; 5 is clearly social. The numbers in between are a gradual scale. Tap a characteristic to read a short explanation.",
       totalActive: "Total for the active person",
       complete12: "Complete all 12 characteristics",
       axisSocial: "Social Personality",
       axisAnti: "Antisocial Personality",
-      chartHint: "On a phone, swipe the chart sideways to see all 12 columns. The line at 5 points equals a total of 60.",
+      chartHint: "On a phone, swipe the chart sideways to see all 12 columns. The line at 3 points equals a total of 36.",
       footer: "Based on HCO Policy Letter of 27 September 1966, The Antisocial Personality — L. Ron Hubbard.",
       cancel: "Cancel",
       save: "Save",
@@ -769,7 +769,7 @@
       unnamed: "Unnamed",
       scoreAria: "Score for characteristic {n}",
       scaleLow: "1 · antisocial",
-      scaleHigh: "social · 10",
+      scaleHigh: "social · 5",
       hideExplain: "▾ Hide explanation",
       showExplain: "▸ What this means",
       total: "Total",
@@ -777,11 +777,11 @@
       totalOf: "Total for {name}",
       of12traits: "/ 12 characteristics",
       finishToSee: "Complete all 12 to see the total and the classification",
-      totalHiddenNote: "The total (maximum 120) and the classification are not shown until all 12 have a score.",
-      noteSup: "60 points or fewer is classified as an antisocial personality.",
-      noteSoc: "More than 60 points is classified as a social personality.",
-      chartAria: "Chart of the 12 characteristics, scale from 1 to 10",
-      threshold: "threshold 5 · 60 pts",
+      totalHiddenNote: "The total (maximum 60) and the classification are not shown until all 12 have a score.",
+      noteSup: "36 points or fewer is classified as an antisocial personality.",
+      noteSoc: "37 points or more is classified as a social personality.",
+      chartAria: "Chart of the 12 characteristics, scale from 1 to 5",
+      threshold: "threshold 3 · 36 pts",
       chartEmpty: "Check at least one person to show them on the chart.",
       summary: "Summary",
       incomplete12: "/12 characteristics (incomplete)",
@@ -1021,8 +1021,13 @@
     { color: "#0F6F7A", marker: "plus" }
   ];
 
-  var SCORE_COLORS = ["#9B1D18","#B3321A","#C25116","#C27812","#8A7A48","#5E8A4A","#3D8A55","#2C8452","#1F7A4D","#146C3C"];
+  var SCORE_COLORS = ["#9B1D18","#C25116","#8A7A48","#2C8452","#146C3C"];
   var STORE = "escala-personalidad-v1";
+  var DATA_VERSION = 2;
+  var SCORE_MAX = 5;
+  var TOTAL_MAX = 60;
+  var SCORE_MID = 3;
+  var SCORE_THRESHOLD = 36; /* 12 traits × 3; ≤36 antisocial, ≥37 social */
 
   var state = { people: [], activeId: null, tab: "evaluar", openTrait: null, view: "main", archiveViewId: null };
   var modalMode = null;
@@ -1071,7 +1076,7 @@
   }
   function klassOf(total) {
     if (total == null) return null;
-    return total <= 60 ? "antisocial" : "social";
+    return total <= SCORE_THRESHOLD ? "antisocial" : "social";
   }
   function klassLabel(k) {
     if (k === "antisocial") return t("klassSup");
@@ -1085,19 +1090,28 @@
       if (!raw) return;
       var data = JSON.parse(raw);
       applyData(data, false);
+      save(); /* persist a one-time 1–10 → 1–5 migration as version 2 */
     } catch (e) { /* ignore corrupt store */ }
   }
   function save() {
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        version: 1,
+        version: DATA_VERSION,
         people: state.people,
         activeId: state.activeId
       }));
     } catch (e) { /* quota */ }
   }
+  function needsMigration(data) {
+    var ver = data && data.version != null ? Number(data.version) : 1;
+    return !(ver >= DATA_VERSION);
+  }
+  function convertScoreFromTen(v) {
+    return Math.ceil(v / 2);
+  }
   function applyData(data, replaceActive) {
     if (!data || !Array.isArray(data.people)) throw new Error(t("invalidFile"));
+    var migrate = needsMigration(data);
     var people = [];
     for (var i = 0; i < data.people.length; i++) {
       var src = data.people[i] || {};
@@ -1108,7 +1122,8 @@
           if (v == null || v === "") scores[j] = null;
           else {
             v = Number(v);
-            if (v >= 1 && v <= 10 && v === Math.floor(v)) scores[j] = v;
+            var maxIn = migrate ? 10 : SCORE_MAX;
+            if (v >= 1 && v <= maxIn && v === Math.floor(v)) scores[j] = v;
             else throw new Error(t("invalidScore"));
           }
         }
@@ -1126,6 +1141,15 @@
         visible: src.visible !== false,
         archived: src.archived === true
       });
+    }
+    if (migrate) {
+      for (var m = 0; m < people.length; m++) {
+        for (var s = 0; s < 12; s++) {
+          if (typeof people[m].scores[s] === "number") {
+            people[m].scores[s] = convertScoreFromTen(people[m].scores[s]);
+          }
+        }
+      }
     }
     state.people = people;
     var want = replaceActive ? (data.activeId || null) : (data.activeId || state.activeId);
@@ -1281,7 +1305,7 @@
     list.forEach(function (p) {
       var tot = totalOf(p);
       var k = klassOf(tot);
-      var score = tot == null ? ratedCount(p) + "/12" : tot + "/120";
+      var score = tot == null ? ratedCount(p) + "/12" : tot + "/" + TOTAL_MAX;
       var pill = tot == null ? t("incomplete") : klassLabel(k);
       var pillClass = tot == null ? "is-wait" : (k === "antisocial" ? "is-anti" : "is-soc");
       html += '<button type="button" class="archive-item" data-act="open-archived" data-id="' + esc(p.id) + '">';
@@ -1304,7 +1328,7 @@
     box.className = "total-box";
     if (!p) {
       kicker.textContent = t("total");
-      scoreEl.innerHTML = "— <small>/ 120</small>";
+      scoreEl.innerHTML = "— <small>/ " + TOTAL_MAX + "</small>";
       classEl.textContent = t("addToStart");
       noteEl.textContent = "";
       box.classList.add("is-wait");
@@ -1325,7 +1349,7 @@
       return;
     }
     var k = klassOf(tot);
-    scoreEl.innerHTML = tot + " <small>/ 120</small>";
+    scoreEl.innerHTML = tot + " <small>/ " + TOTAL_MAX + "</small>";
     classEl.textContent = klassLabel(k);
     noteEl.textContent = k === "antisocial" ? t("noteSup") : t("noteSoc");
     box.classList.add(k === "antisocial" ? "is-anti" : "is-soc");
@@ -1362,7 +1386,7 @@
       html += '<div class="lab lab-social">' + esc(tr.social) + "</div>";
       html += "</div>";
       html += '<div class="scale" role="radiogroup" aria-label="' + esc(t("scoreAria", { n: tr.n })) + '">';
-      for (var s = 1; s <= 10; s++) {
+      for (var s = 1; s <= SCORE_MAX; s++) {
         var on = set && val === s;
         var style = on ? ' style="background:' + SCORE_COLORS[s-1] + '"' : "";
         html += '<button type="button" class="' + (on ? "is-on" : "") + '" data-act="score" data-trait="' + i + '" data-score="' + s + '" aria-pressed="' + (on ? "true" : "false") + '"' + (readonly ? " disabled" : "") + style + ">" + s + "</button>";
@@ -1486,7 +1510,7 @@
   }
 
   function yFor(score, plotTop, plotH) {
-    return plotTop + ((10 - score) / 9) * plotH;
+    return plotTop + ((SCORE_MAX - score) / (SCORE_MAX - 1)) * plotH;
   }
 
   function renderChart(hostId, shownPeople) {
@@ -1501,15 +1525,15 @@
     svg.push('<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t("chartAria"))+'">');
     svg.push('<rect width="'+W+'" height="'+H+'" fill="#FFFCF7"/>');
 
-    /* zone shading: 1–5 antisocial (below mid at 5), 5–10 social */
-    var y5 = yFor(5, plotT, plotH);
-    svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+(y5-plotT)+'" fill="#1B6B45" opacity="0.07"/>');
-    svg.push('<rect x="'+plotL+'" y="'+y5+'" width="'+plotW+'" height="'+(plotB-y5)+'" fill="#9B1D18" opacity="0.07"/>');
+    /* zone shading: 1–3 antisocial (below mid at 3), 3–5 social */
+    var yMid = yFor(SCORE_MID, plotT, plotH);
+    svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+(yMid-plotT)+'" fill="#1B6B45" opacity="0.07"/>');
+    svg.push('<rect x="'+plotL+'" y="'+yMid+'" width="'+plotW+'" height="'+(plotB-yMid)+'" fill="#9B1D18" opacity="0.07"/>');
 
     /* grid */
-    for (var s = 1; s <= 10; s++) {
+    for (var s = 1; s <= SCORE_MAX; s++) {
       var y = yFor(s, plotT, plotH);
-      var mid = s === 5;
+      var mid = s === SCORE_MID;
       svg.push('<line x1="'+plotL+'" y1="'+y+'" x2="'+plotR+'" y2="'+y+'" stroke="'+(mid ? "#5E584F" : "#D8D0C4")+'" stroke-width="'+(mid ? 1.6 : 1)+'" stroke-dasharray="'+(mid ? "5 4" : "0")+'" />');
       svg.push('<text x="'+(plotL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" font-family="system-ui,Segoe UI,sans-serif" fill="#5E584F">'+s+'</text>');
     }
@@ -1519,7 +1543,7 @@
     }
     svg.push('<rect x="'+plotL+'" y="'+plotT+'" width="'+plotW+'" height="'+plotH+'" fill="none" stroke="#C4BBAE" stroke-width="1.2"/>');
 
-    svg.push('<text x="'+(plotR-6)+'" y="'+(y5-6)+'" text-anchor="end" font-size="10" fill="#5E584F" font-family="system-ui,Segoe UI,sans-serif">'+esc(t("threshold"))+'</text>');
+    svg.push('<text x="'+(plotR-6)+'" y="'+(yMid-6)+'" text-anchor="end" font-size="10" fill="#5E584F" font-family="system-ui,Segoe UI,sans-serif">'+esc(t("threshold"))+'</text>');
 
     /* column labels + numbers */
     for (var i = 0; i < 12; i++) {
@@ -1590,7 +1614,7 @@
       var tot = totalOf(p);
       var line = tot == null
         ? ratedCount(p) + t("incomplete12")
-        : tot + "/120 — " + klassLabel(klassOf(tot));
+        : tot + "/" + TOTAL_MAX + " — " + klassLabel(klassOf(tot));
       html += "<p><strong>" + esc(p.name) + "</strong>" + (p.date ? " · " + esc(p.date) : "") + " — " + line + "</p>";
     });
     el.innerHTML = html;
@@ -1778,7 +1802,7 @@
 
   document.getElementById("btn-export").addEventListener("click", function () {
     var payload = {
-      version: 1,
+      version: DATA_VERSION,
       exportedAt: new Date().toISOString(),
       people: state.people,
       activeId: state.activeId
@@ -1861,7 +1885,7 @@
     totalOf: totalOf,
     klassOf: klassOf,
     applyData: function (data) { applyData(data, true); save(); render(); },
-    exportJSON: function () { return { version: 1, people: state.people, activeId: state.activeId }; },
+    exportJSON: function () { return { version: DATA_VERSION, people: state.people, activeId: state.activeId }; },
     setLang: setLang,
     getLang: function () { return lang; },
     t: t

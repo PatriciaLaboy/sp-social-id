@@ -1,5 +1,5 @@
 /* SP/Social id App — app-shell cache. Relative paths only, for GitHub Pages sub-path installs. */
-var CACHE = "sp-social-id-v5";
+var CACHE = "sp-social-id-v6";
 var SHELL = [
   "./",
   "./index.html",
